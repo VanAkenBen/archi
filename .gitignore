@@ -19,3 +19,14 @@ com.archimatetool.reports.jar
 com.archimatetool.templates.jar
 com.archimatetool.widgets.jar
 com.archimatetool.zest.jar
+
+# Native Mac app (native/) and our tooling
+.DS_Store
+.build/
+.swiftpm/
+xcuserdata/
+DerivedData/
+*.xcuserstate
+/.derived/
+.claude/settings.local.json
+.claude/worktrees/
