@@ -1,0 +1,30 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "appName" : {
+      "comment" : "The app's name, as the window's title and as the heading in the window. A working name: it also lives in Config/App.xcconfig.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Archimate"
+          }
+        }
+      }
+    },
+    "version" : {
+      "comment" : "The app's version, under its name in the window. %@ is the version number, such as 0.1.0.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

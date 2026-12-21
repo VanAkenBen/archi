@@ -1,0 +1,13 @@
+// The app's name, bundle identifier and signing team in one place (D-10).
+// Archimate.xcodeproj reads them, so the working name changes here and not in code.
+
+APP_NAME = Archimate
+APP_BUNDLE_IDENTIFIER = io.github.vanakenben.archimate
+
+// No team yet: builds are signed to run locally until a release is near.
+DEVELOPMENT_TEAM =
+CODE_SIGN_IDENTITY = -
+
+// Keep equal to AppVersion.current in ArchimateModel.
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
