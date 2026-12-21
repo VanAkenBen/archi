@@ -17,7 +17,3 @@ struct PlaceholderView: View {
         .frame(minWidth: 360, maxWidth: .infinity, minHeight: 240, maxHeight: .infinity)
     }
 }
-
-#Preview {
-    PlaceholderView()
-}
