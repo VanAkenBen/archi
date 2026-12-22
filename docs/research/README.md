@@ -254,6 +254,7 @@ Taken with the owner. They win over everything else in these documents.
 | D-11 | 2026-12-21 | The app runs in the App Sandbox from the first build. |
 | D-12 | 2026-12-22 | The owner: "We do not need to match color or UI, we want a native app using Apples defaults, I only want to match the navigation as much as possible." Read next to D-2: no screen copies the Java app's colours or layout, the app takes the system's defaults, and what is carried over from the Java app is how one gets around in it. Asked whether this also covers the inside of a view (D-9), the owner: "Shapes of the diagram objects, but for all navigation like toolbar, sidebar, inspector use the default AppKit/SwiftUI components". The owner also chose that inside a diagram labels use Apple's system font and its own line breaks: they need not use Lucida Grande 12 or wrap where the Java app wraps. So D-12 narrows D-9: the shapes of diagram objects still follow the Java app, the default font and the text wrapping do not. |
 | D-13 | 2026-12-22 | Branches, pull requests and reviews live on the owner's fork, `VanAkenBen/archi`, which is public. `dev` and the feature branches are pushed there, with `docs/`, `scripts/`, `.claude/` and `CLAUDE.md`, and each branch is merged into `dev` through a pull request inside the fork. Nothing goes to the original repository. Replaces P11. A public fork is not a release (D-5). |
+| D-14 | 2026-12-22 | Asked at which size a label without a font of its own is drawn, the owner: "Can we use Apples default sizes so dynamic type works?" So such a label uses the system's standard text style at the size the system gives, not a fixed 12 points, and follows the system's text size setting. The Java app's font scaling on a Mac (a setting, off by default, that draws every diagram font at its height × 96/72) is left out of the native app. Both follow on D-12; what they mean on a Mac is in [text-layout.md](text-layout.md) §3 and §6. |
 
 ### Proposed defaults
 
@@ -298,6 +299,7 @@ Questions 1, 2, 3, 4, 5 and 8 were answered on 2026-12-21 (D-3, D-4, D-7, D-5, D
 | [app-shell-and-ui.md](app-shell-and-ui.md) | Windows, tree, properties, preferences, menus, label expressions, plug-in management | Verified; preference and dialog contents from class lists and message files |
 | [plug-ins-and-cli.md](plug-ins-and-cli.md) | Every feature plug-in, the command line, the HTML report, help | Verified; a few points marked inferred |
 | [tests-and-fixtures.md](tests-and-fixtures.md) | The Java tests, fixtures, gaps, the Java app as oracle | Counts exact; the portable/not-portable split is a judgement; nothing was run |
+| [text-layout.md](text-layout.md) | What D-12 means for fonts and text, and what it changes in the plan (FND-03, 2026-12-22) | Font strings checked against the corpus and the SWT library inside the released Java app; no text was measured or compared |
 
 Nothing was built or run for this research. Before RND-02, RND-10 and RND-11 are written, read the GEF 3.29 fork's source for text wrapping and routing.
 
