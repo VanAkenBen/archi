@@ -4,7 +4,7 @@ Milestone: M1 · Depends on: FMT-01, FND-02 · Introduces: Writer; tables genera
 
 ## 1. Goal
 
-The `ArchimateIO` target writes a model as XML, and the bytes are the ones the Java app writes for the same model (P3). A model that is read and saved without a change gives the file the Java app would give, so a file that moves between the two apps shows no difference in a diff. The order of attributes and elements, their names and their defaults come from tables that a script generates from the two ecore files, so nobody types them. This spec covers a plain file of version 5.0.0; FMT-03 and FMT-04 extend it to the rest of the corpus.
+The `ArchimateIO` target writes a model as XML, and the bytes are the ones the Java app writes for the same model (P3). A model that is read and saved without a change gives the file the Java app would give, so a file that moves between the two apps shows no difference in a diff. The order of attributes and elements, their names and their defaults come from tables that a script generates from the two ecore files, so nobody types them. This spec covers a plain file of version 5.0.0; FMT-03, FMT-04 and FMT-05 extend it to the rest of the corpus.
 
 ## 2. Click-through test
 
@@ -50,12 +50,12 @@ The rules:
   - Numbers: `alpha` 255, `lineWidth` 1, `textAlignment` 2, `imagePosition` 2, the `width` and `height` of bounds -1, a sketch's `background` 1, a connection's `textPosition` 1, every other number 0.
   - `false`, and a folder's type `user`. A profile's `specialization` is written only when false.
   - An empty list and a reference to nothing.
-  - `name` on an ArchiMate object, an ArchiMate connection and a view reference, always: their name is their concept's or view's (MDL-02).
-  - `bounds` is written whenever an object has bounds, as `<bounds/>` when all four are at their default.
+  - `name` on an ArchiMate object, an ArchiMate connection and a view reference, always: their name is their concept's or view's (MDL-08).
+  - `bounds` is written whenever an object has bounds (MDL-08), as `<bounds/>` when all four are at their default.
 - **References** are written as the id. A list (`targetConnections`, `profiles`) is the ids in list order, one space between them.
 - **Escapes.** In an attribute: `&` → `&amp;`, `<` → `&lt;`, `"` → `&quot;`, tab → `&#x9;`, line feed → `&#xA;`, carriage return → `&#xD;`. In text: `&` → `&amp;`, `<` → `&lt;`, `"` → `&quot;`, carriage return → `&#xD;`; a line feed and a tab stay as they are. `>` and `'` are never escaped. A character outside ASCII is written as itself.
 - **Version.** A save sets the model's version to `5.0.0` and writes it.
-- **Not in the corpus,** so `format-coverage` holds them and the Java app's save of it decides: `metadata`, `profile` and the `profiles` attribute; a `feature` on the model, a folder, a concept and a view; `connectionRouterType`; `<bounds/>`; an empty string in a colour; `<`, `"`, a tab, a line feed and a carriage return in an attribute; an emoji; a property with an empty value; every attribute of every class away from its default. The model also has a relationship that ends at a relationship and a connection that ends at a connection.
+- **Not in the corpus,** so `format-coverage` holds them and the Java app's save of it decides: `metadata`, `profile` and the `profiles` attribute; a `feature` on the model, a folder, a concept and a view; `connectionRouterType`; `<bounds/>`; a diagram object without bounds; an empty string in a colour; `<`, `"`, a tab, a line feed and a carriage return in an attribute; an emoji; a property with an empty value; every attribute of every class away from its default. The model also has a relationship that ends at a relationship and a connection that ends at a connection.
 - **A character XML 1.0 forbids,** a control character other than tab, line feed and carriage return, makes the save fail with an error that names it. The Java app's save fails too. Not verified: no file can hold such a character, so it only gets into a model by editing.
 
 Different on purpose: nothing in the bytes. The tables are generated because no test in the Java project pins the format ([tests-and-fixtures.md §4](../../research/tests-and-fixtures.md)).
@@ -70,7 +70,7 @@ None.
 
 ## 7. File compatibility
 
-Writes plain `.archimate` XML of model version 5.0.0, the same bytes as the Java app. Nothing the Java app does not know is in it. The Java app opens the result, and saving it there changes no byte: that is what `resaved.archimate` equal to `saved.archimate` proves in the reference output. Not yet written: an archive (FMT-03), and the cases of FMT-04.
+Writes plain `.archimate` XML of model version 5.0.0, the same bytes as the Java app. Nothing the Java app does not know is in it. The Java app opens the result, and saving it there changes no byte: that is what `resaved.archimate` equal to `saved.archimate` proves in the reference output. Not yet written: an archive (FMT-03), and the cases of FMT-04 and FMT-05.
 
 ## 8. Localization
 

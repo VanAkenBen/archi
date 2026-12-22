@@ -18,7 +18,7 @@ Open `native/Reference/corpus/Archisurance.archimate` in our app and in the Java
 
 ## 3. Data model
 
-None. The two lookups exist: the views that show a concept come from MDL-02's bookkeeping and MDL-03's utilities, the relationships of a concept from MDL-02.
+None. The two lookups exist: the views that show a concept come from MDL-08, which knows the boxes and lines of a concept, and MDL-03's utilities; the relationships of a concept come from MDL-02.
 
 Two settings are read, with the Java app's names: `useLabelExpressionInAnalysisTable` (default on) and `highlightUnusedElementsInModelTree` (default on). Their switches come with APP-04.
 
@@ -45,6 +45,7 @@ Two settings are read, with the Java app's names: `useLabelExpressionInAnalysisT
 
 - The Java app fills the lists when the selection changes. Here they follow the model, so a relationship deleted in the tree leaves the list at once.
 - The Java app has a tab named Analysis; here it is a section of APP-02's inspector (D-12).
+- Opening a view means showing it in the view area, by selecting it in the sidebar (APP-01); the Java app opens a tab.
 - *Assumed:* until the canvas can select (CNV-01), a double click on a view only opens it. Dragging relationships onto a view is CNV-07.
 
 ## 5. UI on macOS

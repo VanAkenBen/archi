@@ -203,7 +203,7 @@ XCH-01 model merge · XCH-02 CSV export · XCH-03 CSV import · XCH-04 exchange 
 
 Scripting, collaboration, iPad and iPhone, a native PDF report, App Intents. Not broken down yet.
 
-**Size.** 76 specs from M0 to M5, all built before any public release (D-5). Specs within a milestone that do not depend on each other can be built in parallel sessions: the element figures, most inspector specs and most Next specs.
+**Size.** 94 specs from M0 to M5 (76 before the big ones were split on 2026-12-22), all built before any public release (D-5). Specs within a milestone that do not depend on each other can be built in parallel sessions: the element figures, most inspector specs and most Next specs.
 
 **Order.** Files before pictures, pictures before editing: each milestone is checked against the Java app before the next one builds on it. The two spikes come first because their answers shape RND-02 and CNV-01, the two specs most likely to be wrong.
 

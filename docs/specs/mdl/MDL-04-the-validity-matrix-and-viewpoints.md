@@ -1,10 +1,10 @@
 # MDL-04 The validity matrix and viewpoints
 
-Milestone: M1 · Depends on: MDL-02 · Introduces: Relationship matrix (bundled `relationships.xml`); 25 viewpoints (bundled `viewpoints.xml`)
+Milestone: M1 · Depends on: MDL-08 · Introduces: Relationship matrix (bundled `relationships.xml`); 25 viewpoints (bundled `viewpoints.xml`)
 
 ## 1. Goal
 
-The model knows which relationship ArchiMate 3.2 allows between two concepts, and which concepts each of the 25 viewpoints allows. Both come from the same data files as in the Java app, copied unchanged into the package, so the two apps cannot disagree. Connecting on a view (CNV-05), the validator (VAL-01), the CSV import (XCH-03) and viewpoint ghosting (RND-15) all ask here.
+The model knows which relationship ArchiMate 3.2 allows between two concepts, and which concepts each of the 25 viewpoints allows. Both come from the same data files as in the Java app, copied unchanged into the package, so the two apps cannot disagree. Connecting and reconnecting on a view (CNV-05, CNV-21), Set Concept Type (EDT-03), the validator (VAL-01), the CSV import (XCH-03) and viewpoint ghosting (RND-15) all ask here.
 
 ## 2. Click-through test
 

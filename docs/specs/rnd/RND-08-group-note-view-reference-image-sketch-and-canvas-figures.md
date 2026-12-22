@@ -1,6 +1,6 @@
 # RND-08 Group, note, view reference, image, sketch and canvas figures
 
-Milestone: M2 · Depends on: RND-03, MDL-06 · Introduces: the non-ArchiMate figures
+Milestone: M2 · Depends on: RND-16, MDL-06 · Introduces: the non-ArchiMate figures
 
 ## 1. Goal
 
@@ -17,7 +17,7 @@ The objects on a view that are not ArchiMate elements get their figures: group, 
 
 ## 3. Data model
 
-In `ArchimateRendering`, one `Figure` per Java figure class, with the same name: `GroupFigure`, `NoteFigure`, `DiagramModelReferenceFigure`, `DiagramImageFigure`, `StickyFigure`, `SketchActorFigure`, `CanvasBlockFigure`, `CanvasStickyFigure`, `EmptyFigure`. Three icon functions for the kinds of view. Nothing is added to the model.
+In `ArchimateRendering`, one `Figure` per Java figure class, with the same name: `GroupFigure`, `NoteFigure`, `DiagramModelReferenceFigure`, `DiagramImageFigure`, `StickyFigure`, `SketchActorFigure`, `CanvasBlockFigure`, `CanvasStickyFigure`, `EmptyFigure`. Three icon functions for the kinds of view. This spec adds its objects to the `FigureFactory` of RND-03; an object no spec knows gets the `EmptyFigure`. Nothing is added to the model: group, note, image and view reference are MDL-08, the sketch and canvas objects MDL-06.
 
 New corpus model `objects`, written by `scripts/generate-objects-model.py`, as `large` is. The corpus has no note with border 1 or 2, no group without tab and no image on an ArchiMate view, and its pictures of these objects hold text. No object in `objects` has a name or a text:
 
@@ -42,7 +42,7 @@ New corpus model `objects`, written by `scripts/generate-objects-model.py`, as `
 | Canvas image | `F/figures/diagram/DiagramImageFigure.java` | `C/factory/CanvasImageUIProvider.java` | the image's size, else 200 by 150 | white |
 
 - `F/sketch/editparts/SketchEditPartFactory.java` and `C/editparts/CanvasModelEditPartFactory.java`: a group and a view reference on a sketch or canvas view use the figures above. An object with no figure gets `F/figures/diagram/EmptyFigure.java`: a white rectangle with an outline.
-- Values, outline inset, line colour (the fill × 0.7 by default), gradient, user image and label box are those of RND-03.
+- Values, outline inset, line colour (the fill × 0.7 by default) and label box are those of RND-03; gradient and user image those of RND-16.
 
 Group:
 
@@ -87,7 +87,7 @@ Canvas sticky:
 Different on purpose:
 
 - Labels (D-12, D-14; RND-02). The group's tab is sized from text in the system font, so it can differ in width from the Java app's ([text-layout.md](../../research/text-layout.md) §2, point 7).
-- The background of a sketch view (brown paper, cork or none; `F/sketch/BackgroundImageLayer.java`) is not a figure and is not in the Java app's exported pictures. Assumed: not in this spec.
+- The background of a sketch view (brown paper, cork or none; `F/sketch/BackgroundImageLayer.java`) is not a figure and is not in the Java app's exported pictures. It is not in this spec: APP-01 draws it on screen.
 
 ## 5. UI on macOS
 
@@ -110,8 +110,9 @@ None.
 - L1 Unit, carried over:
   - From `tests/com.archimatetool.editor.tests/src/com/archimatetool/editor/ui/factory/`: `GroupUIProviderTests.java`, `NoteUIProviderTests.java`, `DiagramModelReferenceUIProviderTests.java`, `DiagramModelImageUIProviderTests.java`, `SketchActorUIProviderTests.java`, `SketchStickyUIProviderTests.java`: the default sizes and fills of the table.
   - From `tests/com.archimatetool.canvas.tests/src/com/archimatetool/canvas/factory/`: `CanvasBlockUIProviderTests.java` and `CanvasStickyUIProviderTests.java`: the same for the canvas.
+  - From `tests/com.archimatetool.editor.tests/src/com/archimatetool/editor/ui/ImageFactoryTests.java`: `getScaledSize` (800 by 600 at 400 gives 400 by 300; 790 by 600 at 60 gives 60 by 46; 20 by 20 at 60 stays 20 by 20).
   - From `tests/com.archimatetool.editor.tests/src/com/archimatetool/editor/diagram/figures/diagram/DiagramImageFigureTests.java`: the default size is the image's size; the border colour.
-- L1 Unit, new: the group's tab for a short and a long name; the note's corner; the actor's lines for 75 by 100; the scaled size of a 300 by 200 image.
+- L1 Unit, new: the group's tab for a short and a long name; the note's corner; the actor's lines for 75 by 100.
 - L2 Parity, with `FigureSheet` (RND-03): every piece of the three views of `objects` against ours, within RND-03's limit.
 - Not compared: the corpus views with text (`reports-test`, the four `canvas-` models, `model_zipped`, `Archisurance`); they are looked at in the click-through only.
 - L4 Performance: none here. Whole views are timed in EXP-01.

@@ -1,6 +1,6 @@
 # CLI-02 The remaining command-line options
 
-Milestone: M5 · Depends on: XCH-01, XCH-03, XCH-05, RPT-01, VAL-01 · Introduces: import, export and report options with the Java names; `--validate`, which the Java app lacks
+Milestone: M5 · Depends on: XCH-01, XCH-03, XCH-05, XCH-06, RPT-01, VAL-01 · Introduces: import, export and report options with the Java names; `--validate`, which the Java app lacks
 
 ## 1. Goal
 
@@ -46,14 +46,14 @@ Behaviour that must match:
 | `--importModel.update` | – | | With it: update on |
 | `--importModel.updateAll` | – | | With it: update all on, which includes update |
 | `--csv.import` | one CSV file | import | Imports it and the files beside it with the same prefix (XCH-03) |
-| `--xmlexchange.import` | an `.xml` file | import | Checks the file against the schemas, imports it and makes it the current model (XCH-05) |
+| `--xmlexchange.import` | an `.xml` file | import | Checks the file against the schemas (XCH-06), imports it (XCH-05) and makes it the current model |
 | `--csv.export` | a folder | export | Writes the three CSV files (XCH-02); the folder is made if missing |
 | `--csv.exportDelimiter` | `,` `;` or the two characters `\t` | | Default comma; any other value is comma |
 | `--csv.exportFilenamePrefix` | text | | Default none |
 | `--csv.exportEncoding` | `UTF-8`, `UTF-8 BOM` or `ANSI` | | Default `UTF-8` |
 | `--csv.exportStripNewLines` | – | | Default off |
 | `--csv.exportExcelCompatible` | – | | Default off |
-| `--xmlexchange.export` | a file | export | Writes the exchange file (XCH-04), then checks it against the schemas |
+| `--xmlexchange.export` | a file | export | Writes the exchange file (XCH-04), then checks it against the schemas (XCH-06) |
 | `--xmlexchange.exportFolders` | – | | Writes the folders as organizations; default off |
 | `--xmlexchange.exportLang` | a language code | | Default none |
 | `--html.createReport` | a folder | report | Writes the HTML report with `index.html` (RPT-01); the folder is made if missing |
@@ -70,7 +70,7 @@ Different on purpose:
 
 - **`--validate`** is new. The Java app has no command-line option for its Validator (no provider exists for `com.archimatetool.hammer`), so there is no Java name to keep. Assumed: `--validate`, of the report and export kind. It runs VAL-01's checks with their default settings on the current model and prints one line per issue with the prefix `[Validator]`: its kind (Error, Warning or Advice), its text and the object's label, then a line with the three counts. Assumed: one or more errors make the step fail like an error of the second kind; warnings and advice do not.
 - Steps of the same kind run in a fixed order here: `--xmlexchange.import`, `--importModel`, `--csv.import`; then `--csv.export`, `--xmlexchange.export`, `--html.createReport`, `--validate`. In the Java app that order comes from the order in which plug-ins are registered, which its source does not fix.
-- The six `--jasper.*` options do not exist. Assumed: like any argument the tool does not know, they are treated as CLI-01 treats unknown arguments.
+- The six `--jasper.*` options do not exist. Like any option the tool does not know, they are an error (CLI-01).
 - The report's pictures are written at 2 pixels per unit (RPT-01), since there is no screen to take a scale from. The Java command line needs a screen and takes its scale.
 - `ANSI` writes UTF-8, as assumed in XCH-02.
 
@@ -86,18 +86,18 @@ The sixteen options above. No App Intents (DESIGN.md §2, Later).
 
 ## 7. File compatibility
 
-- Reads and writes exactly what XCH-01 to XCH-05 and RPT-01 read and write, through the same code as the app.
+- Reads and writes exactly what XCH-01 to XCH-06 and RPT-01 read and write, through the same code as the app.
 - With `--saveModel` (CLI-01) after an import, the file is a normal model file that the Java app opens.
 - The tool is not sandboxed: paths are used as given.
 
 ## 8. Localization
 
-The messages above and the help texts of the options go in the package's String Catalog. English only for now.
+The messages above and the help texts of the options go in the package's String Catalog. The report's step texts are RPT-01's. English only for now.
 
 ## 9. Tests
 
 - **L1 Unit.** Every option parses with and without its value; the delimiter values, including an unknown one; the order of steps whatever the order typed; the two kinds of failure with and without `--abortOnException`; `--xmlexchange.import` replacing a loaded model. The Java project has tests only for the options of CLI-01.
-- **L2 Parity.** The run of `scripts/reference.sh`, repeated with our tool: for every corpus model the Java app loaded, `archimate --loadModel <model> --csv.export … --xmlexchange.export … --html.createReport …`. The CSV files are the reference bytes; the exchange file compares as in XCH-04; the image map of every view is the reference `views/<view id>.json` as in RPT-01; and the schema check fails for exactly the six models whose `result.json` has `exportErrors`. This is the check behind M5's "every import, export and report matches the Java app's output for the corpus".
+- **L2 Parity.** The run of `scripts/reference.sh`, repeated with our tool: for every corpus model the Java app loaded, `archimate --loadModel <model> --csv.export … --xmlexchange.export … --html.createReport …`. The CSV files are the reference bytes; the exchange file compares as in XCH-04; the image map of every view is the reference `views/<view id>.json` as in RPT-01; and the schema check (XCH-06) fails for exactly the six models whose `result.json` has `exportErrors`. This is the check behind M5's "every import, export and report matches the Java app's output for the corpus".
 - The import cases of XCH-01, XCH-03 and XCH-05 are run once more through the tool: the same saved files.
 - **L3 UI.** None.
 

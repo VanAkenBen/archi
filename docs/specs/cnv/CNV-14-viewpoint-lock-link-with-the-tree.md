@@ -1,6 +1,6 @@
 # CNV-14 Viewpoint, lock, link with the tree
 
-Milestone: M4 · Depends on: CNV-01, TRE-02 · Introduces: viewpoint on a view; lock; selection link
+Milestone: M4 · Depends on: CNV-19, TRE-02 · Introduces: viewpoint on a view; lock; selection link
 
 ## 1. Goal
 
@@ -42,7 +42,7 @@ Viewpoint, behaviour that must match:
 - The list is None first, then the 25 viewpoints sorted by name, compared character by character (`String.compareTo`), not by the user's language.
 - Choosing a viewpoint is one command that sets the attribute; undo sets the old id back. Choosing the one that is already set does nothing.
 - It is offered in three places: View > Viewpoint, the Viewpoint submenu of the view's context menu, after Connection Router, and a Viewpoint pop-up in the inspector when the view itself is selected (not for a view reference).
-- Nothing is refused or removed by a viewpoint. What follows the attribute is display only: ghosting or hiding (RND-15), the palette's types (CNV-03), the greyed concepts in the tree (TRE-02), and the lists of the magic connector and the new-element pop-up (CNV-15). All of them must follow the change at once, also on undo.
+- Nothing is refused or removed by a viewpoint. What follows the attribute is display only: ghosting or hiding (RND-15), the palette's types (CNV-03), the greyed concepts in the tree (TRE-02), and the lists of the magic connector (CNV-15) and of the new-element shortcut (CNV-22). All of them must follow the change at once, also on undo.
 
 Lock, behaviour that must match:
 
@@ -50,7 +50,7 @@ Lock, behaviour that must match:
 - `locked` is a boolean attribute, written only when true.
 - Lock and Unlock are one menu item. It reads the first lockable object in the selection: when that one is unlocked the item is Lock and locks every lockable object in the selection, otherwise it is Unlock and unlocks them all. One undo step. The item is in the context menu only when the selection has a lockable object, and in the Edit menu of a canvas view. The inspector has a Locked checkbox for lockable objects.
 - A locked object can be selected. It shows no handles and cannot be dragged or resized. It is not deleted from the view and not copied. A locked connection has no end handles, no bendpoint handles, no in-place label editing and is not deleted.
-- Every command of CNV-10, CNV-11, CNV-12, CNV-13 and the format painter of CNV-15 skips a locked object, and the inspector disables its controls when the first selected object is locked.
+- Every command of CNV-10, CNV-11, CNV-12, CNV-13 and the format painter of CNV-22 skips a locked object, and the inspector disables its controls when the first selected object is locked.
 
 Link, behaviour that must match:
 
@@ -71,7 +71,7 @@ Different on purpose:
 
 **Skills:** load `swiftui-pro` and `apple-hig` before building or reviewing this UI, `ios-accessibility` for the menu states and the announcements, and `ios-localization` for the strings.
 
-- **View > Viewpoint:** a submenu with None and the 25 names, a checkmark on the current one; shown only for an ArchiMate view. The same submenu is in the canvas context menu, after Connection Router.
+- **View > Viewpoint:** a submenu with None and the 25 names, a checkmark on the current one; shown only for an ArchiMate view. The same submenu is in the canvas context menu (CNV-19), after Connection Router.
 - **Inspector:** the Viewpoint pop-up of a selected view uses the same command (INS-01 may already have made it editable; then nothing is added).
 - **Lock / Unlock:** in the canvas context menu when the selection has a lockable object, and a Locked checkbox in the inspector's main pane. A locked object's selection outline is drawn without handles.
 - **View > Link Model Tree to View:** a checkmark item. **Select in Model Tree:** in the canvas context menu, and in the Edit menu so that it is reachable without a pointer.

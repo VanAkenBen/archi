@@ -1,6 +1,6 @@
 # MDL-03 Change events, copy and lookups
 
-Milestone: M1 · Depends on: MDL-02 · Introduces: Change events; copy with new ids; id index; model and diagram utilities
+Milestone: M1 · Depends on: MDL-08 · Introduces: Change events; copy with new ids; id index; model and diagram utilities
 
 ## 1. Goal
 
@@ -35,7 +35,7 @@ In the `ArchimateModel` target.
 
 What must match:
 
-- **Events.** A listener on a model hears every change of every object in it, however deep: a field set, an object added to or removed from a list, an object moved inside a list. Setting a relationship's source or target sends a set for that field; the lists of MDL-02 that are kept up to date behind it send nothing. An object outside a model reaches no listener.
+- **Events.** A listener on a model hears every change of every object in it, however deep: a field set, an object added to or removed from a list, an object moved inside a list. Setting a relationship's source or target sends a set for that field; the lists of MDL-02 and MDL-08 that are kept up to date behind it send nothing. An object outside a model reaches no listener.
 - **Copy** gives a new object with a new id and the same field values. What it leaves out:
   - A relationship: no source and no target.
   - A view: no children.

@@ -8,7 +8,7 @@ Two rules decide that something on a view is drawn differently or not at all, wi
 
 ## 2. Click-through test
 
-There is no window yet. The spec's picture test draws each view with the figures of RND-03 to RND-09.
+There is no window yet. The spec's picture test draws each view with the figures of RND-03 to RND-09 and RND-16.
 
 1. Run `swift test --package-path native/Packages/ArchimateKit --filter ViewpointPictureTests`. It passes and writes pictures to `.derived/pictures/RND-15/viewpoints-and-nesting/`.
 2. Open `<id of the view "Organization viewpoint">.png` next to its Java picture in `native/Reference/5.12.1/viewpoints-and-nesting/views/`. The business actor, role and location look normal. The application component and the node are pale, with a grey icon and grey text. The line from the actor to the application component is grey; the line between the actor and the role is black. The junction and the note look normal.
@@ -19,7 +19,7 @@ There is no window yet. The spec's picture test draws each view with the figures
 
 In `ArchimateRendering`:
 
-- `ViewpointMode`: ghost or hide. One setting for the whole renderer, default ghost. *Assumed:* it joins the settings value of RND-09 and RND-13.
+- `ViewpointMode`: ghost or hide. One switch for the whole renderer, default ghost. It goes in with every drawing, next to the switches of RND-09 and RND-13.
 - `ViewFilter`: for a view, which objects and connections are drawn, and which of those are ghosted. RND-10 and RND-11 route only the connections it lets through.
 - Every figure and connection figure gets one more input: enabled or not.
 

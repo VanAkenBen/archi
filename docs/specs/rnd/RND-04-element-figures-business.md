@@ -1,6 +1,6 @@
 # RND-04 Element figures: business
 
-Milestone: M2 · Depends on: RND-03 · Introduces: figures, icons and variants of the 13 business types
+Milestone: M2 · Depends on: RND-16 · Introduces: figures, icons and variants of the 13 business types; the eight figures that other layers share
 
 ## 1. Goal
 
@@ -18,9 +18,9 @@ The 13 business element types are drawn as the Java app draws them. Each has two
 
 ## 3. Data model
 
-In `ArchimateRendering`, one `Figure` per Java figure class, with the same name, and one icon function per icon. Nothing is added to the model: the variant is the diagram object's `type`, 0 or 1 (MDL-02).
+In `ArchimateRendering`, one `Figure` per Java figure class, with the same name, and one icon function per icon. Nothing is added to the model: the variant is the diagram object's `type`, 0 or 1 (MDL-08).
 
-A table gives the figure for an element type. This spec fills its 13 business rows.
+This spec adds its 13 types to the `FigureFactory` of RND-03.
 
 ## 4. Java reference
 
@@ -46,7 +46,7 @@ A table gives the figure for an element type. This spec fills its 13 business ro
 
 For all 13:
 
-- Type 0 draws the shared shape of RND-03, then the icon. Type 1 draws no icon.
+- Type 0 draws the rectangle or rounded rectangle of RND-03, then the icon. Type 1 draws no icon.
 - The icon is drawn in the icon colour with a line width of 1, and only if the icon is visible (RND-03).
 - The inset is 0 in type 1. One exception: the collaboration returns 20 in both variants, so its alternate shape also narrows a top label.
 - An icon function takes the drawing interface, a line colour, an optional fill colour and the origin, as `IIconDelegate.drawIcon` does (`com.archimatetool.editor/src/com/archimatetool/editor/ui/IIconDelegate.java`). Figures pass no fill; the legend (RND-14) does.
@@ -64,17 +64,18 @@ The alternate shapes, with line width lw. "Area" is the place of an alternate sh
 - Contract: the object, and a line across 12 above the bottom of the bounds. The label box for text at the bottom starts 8 higher.
 - Representation: on the inset rectangle, `DeliverableFigure.getFigurePath(6, rect, 0)` (`F/DeliverableFigure.java`): two quadratic curves along the bottom, 6 high. A line across at y + 12. The label box for text at the top starts 7 lower.
 - Product: the inset rectangle with a line from (x, y + 12) to the centre and up to (centre x, y). The label box for text at the top starts 7 lower.
-- Role, process and service: the shared shapes of RND-03.
+- Role, process and service: the cylinder, process and service shapes of RND-16.
+- Every alternate takes the gradient and the user's image of RND-16, as the Java method does.
 
-A user's image is shifted in two alternates: the function (top by h / 5 at the top corners; bottom by −h / 5 at bottom centre and by −(h / 5 / 3) at the bottom corners) and the process (RND-03).
+A user's image is shifted in two alternates: the function (top by h / 5 at the top corners; bottom by −h / 5 at bottom centre and by −(h / 5 / 3) at the bottom corners) and the process (RND-16).
 
-For RND-10, which builds the anchors: process, function and interaction give a rounded-rectangle anchor in type 0; the service gives one in both variants, with its own corner; the others give the default.
+The anchors are RND-10's. With the Java app's default setting every figure here takes the orthogonal anchor, whose corner per type and figure type is listed in RND-10. The figures' own anchors (a rounded-rectangle anchor for process, function and interaction in type 0, and for the service in both variants) apply only with that setting off, which is not built.
 
 Shared classes:
 
-- The eight shared figures are also the figures of application and technology types (RND-05, RND-06) and of the implementation event (RND-07).
-- `RepresentationFigure` extends `DeliverableFigure`, whose type is in RND-07.
-- Assumed: this spec, the first of the four in the build order, builds the eight shared figures and the wavy path. RND-05, RND-06 and RND-07 then start after this spec is merged.
+- The eight shared figures are also the figures of application and technology types and of the implementation event (RND-05, RND-06).
+- `RepresentationFigure` extends `DeliverableFigure`, whose type is in RND-05.
+- This spec builds the eight shared figures and the wavy path, so RND-05 and RND-06 come after it. RND-07 shares nothing with it.
 
 Different on purpose: the label (D-12, D-14; RND-02). Nothing else.
 
@@ -88,7 +89,7 @@ None.
 
 ## 7. File compatibility
 
-Nothing is read or written beyond what RND-03 reads. A `type` other than 0 draws the alternate shape, as in the Java app, where every figure tests for 0.
+Nothing is read or written beyond what RND-03 and RND-16 read. A `type` other than 0 draws the alternate shape, as in the Java app, where every figure tests for 0.
 
 ## 8. Localization
 

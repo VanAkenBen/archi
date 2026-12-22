@@ -6,7 +6,7 @@ Milestone: M3 · Depends on: APP-01, MDL-07 · Introduces: commands on the docum
 
 From this spec on a model can change. Every change is a command that can be undone and redone, and the commands of one model sit on the undo of its document (D-7). The document that APP-01 opens read-only becomes a normal Mac document: it knows when it has unsaved changes, saves itself in place, writes the file the Java app would write, and notices when another app changes the file on disk. The spec builds this base and one command to prove it with, renaming a row in the tree. Every later editing spec adds its own commands to this chain and nothing else.
 
-*Assumed:* PLAN.md lists rename under TRE-01. It is built here because this spec needs one change to click through, and rename is the smallest; TRE-01 then adds nothing to it.
+Rename is built here and not with the other tree commands (TRE-01, TRE-03) because this spec needs one change to click through, and rename is the smallest.
 
 ## 2. Click-through test
 
@@ -27,6 +27,7 @@ New in `ArchimateModel`, Foundation only:
 - `Command`: a protocol with `label`, `canExecute`, `execute()`, `undo()` and `redo()`. `redo()` is `execute()` unless a command says otherwise.
 - `CompoundCommand`: commands that run in order and are undone in reverse order, as one command. Its label is its own or, without one, that of its first member. It cannot execute when it is empty or when a member cannot. A compound with one member can be replaced by that member (GEF's `unwrap`).
 - `SetValueCommand`: sets one field of one model object (Java: `EObjectFeatureCommand`). It reads the old value when it is made and cannot execute when old and new are equal.
+- `AddListMemberCommand`, `RemoveListMemberCommand`: add an object to a list of the model and take one out, as the Java classes of these names do. Removing reads the position when it runs; undo puts the object back there. Later specs build on them (EDT-03, INS-03).
 - `CommandStack`: one per model, made with an `UndoManager`. `execute(_:)` does nothing when the command cannot execute; otherwise it runs it and registers it with the undo manager. It keeps no undo or redo list of its own.
 - `canRename(_:)`: the rule of section 4.
 
@@ -37,7 +38,7 @@ The document owns the stack of its model. No field of the model is new and nothi
 `E/` is `com.archimatetool.editor/src/com/archimatetool/editor/`.
 
 - GEF's `CommandStack`, `Command` and `CompoundCommand` (`org.eclipse.gef.commands`). GEF is not in this repo; what is said about it below comes from how the Java app uses it.
-- `E/model/commands/EObjectFeatureCommand.java`, `E/model/commands/NonNotifyingCompoundCommand.java`, `E/model/commands/EObjectNonNotifyingCompoundCommand.java`
+- `E/model/commands/EObjectFeatureCommand.java`, `E/model/commands/AddListMemberCommand.java`, `E/model/commands/RemoveListMemberCommand.java`, `E/model/commands/NonNotifyingCompoundCommand.java`, `E/model/commands/EObjectNonNotifyingCompoundCommand.java`
 - `E/model/impl/EditorModelManager.java`: one stack per model, the dirty state, save, save as, close.
 - `E/model/impl/ArchiveManager.java`: plain file or archive.
 - `E/actions/SaveAction.java`, `E/actions/SaveAsAction.java`
@@ -90,7 +91,7 @@ The document owns the stack of its model. No field of the model is new and nothi
 - Rename starts with Return, the Mac's way in a list, where the Java app uses F2 (D-12).
 - *Assumed:* no `.bak` copy beside the file. The Java app makes one before every save (`backupOnSave`, on by default). A sandboxed app cannot write beside the document, and File > Revert To gives earlier versions.
 - *Assumed:* in the app a model with images is always saved as an archive. The Java app writes plain XML and an `images` folder when the model's folder holds a `.git` folder (`ArchiveManager.useArchiveFormat`); the sandbox lets the app see neither. The command line (FMT-03) can.
-- *Assumed:* a document read from a file with a later model version asks once, before its first change, whether to go on, since saving writes version 5.0.0 (P10). Cancel leaves the model as it is.
+- *Assumed:* a document read from a file with a later model version asks once, before its first change, whether to go on, since saving writes version 5.0.0 (P10; FMT-05 knows the file's version). Cancel leaves the model as it is.
 - The Java app's animation of commands (`AnimationUtil`) is not ported.
 
 ## 5. UI on macOS
@@ -108,7 +109,7 @@ None. The commands can be used from the command-line tool, but this spec adds no
 
 ## 7. File compatibility
 
-Reads and writes `.archimate` through FMT-01 to FMT-04. A model that was not changed saves to the bytes of the Java app's `saved.archimate` (P3). A changed model opens in the Java app without a message. Nothing about undo, selection or the window goes into the file. Content the app does not know (FMT-04) stays with its object through a command and its undo.
+Reads and writes `.archimate` through FMT-01 to FMT-05. A model that was not changed saves to the bytes of the Java app's `saved.archimate` (P3). A changed model opens in the Java app without a message. Nothing about undo, selection or the window goes into the file. Content the app does not know (FMT-05) stays with its object through a command and its undo.
 
 ## 8. Localization
 
@@ -118,7 +119,7 @@ New strings in the String Catalog: "Rename" (menu item and command label), "Erro
 
 `T/` is `tests/com.archimatetool.editor.tests/src/com/archimatetool/editor/`.
 
-- **L1 Unit.** Carried over from `T/model/commands/CommandsTests.java`: `testEObjectFeatureCommand`, `testNonNotifyingCompoundCommand`, `testEObjectNonNotifyingCompoundCommand` (its four delete tests go with TRE-01). From `T/model/impl/EditorModelManagerTests.java`: `isModelDirty_Model` and `saveModel`. Our own: execute, undo and redo through a `CommandStack` whose `UndoManager` does not group by event; a command that cannot execute registers nothing; a compound undoes in reverse order; a new command empties redo; the undo action carries the label; `canRename` for every kind of object; a failed integrity check stops the save and leaves the bytes on disk as they were.
+- **L1 Unit.** Carried over from `T/model/commands/CommandsTests.java`: `testEObjectFeatureCommand`, `testNonNotifyingCompoundCommand`, `testEObjectNonNotifyingCompoundCommand` (its four delete tests go with TRE-01). From `T/model/impl/EditorModelManagerTests.java`: `isModelDirty_Model` and `saveModel`. Our own: execute, undo and redo through a `CommandStack` whose `UndoManager` does not group by event; a command that cannot execute registers nothing; a compound undoes in reverse order; a new command empties redo; an object removed from a list comes back at its old position; the undo action carries the label; `canRename` for every kind of object; a failed integrity check stops the save and leaves the bytes on disk as they were.
 - **L2 Parity.** Every corpus model the Java app loads goes through the document's read and its write without a change and gives the bytes of `saved.archimate`. Rename, undo, save: the same bytes. Rename, save, read again: the integrity check passes and the name is there.
 - **L3 UI.** Rename a row with the keyboard; the Edit menu reads "Undo Rename", then "Redo Rename"; the document is no longer edited after the undo; save, close and reopen shows the name. With a clean document the test overwrites the file and the window shows the new content. The window passes the accessibility audit in light and dark.
 - **L4 Performance.** The time the snapshot of `large` takes on the main actor is measured and written in the pull request. If typing a name stutters while it saves, raise it with the owner.

@@ -50,7 +50,7 @@ Different on purpose:
 - **Order of the image entries.** The Java app writes them in the order a hash set happens to give. Assumed: we write them sorted by path.
 - **Other entries** of an archive are not kept. The Java app drops them too, and the current one writes none.
 - **The sandbox (D-11).** A document in the sandboxed app gets one file, not the folder around it, so the app can neither look for `.git` nor reach `images` beside the file. `ModelFile` therefore takes the folder from its caller. The command-line tool, which is not sandboxed, passes it (CLI-01). What the app does for a model in such a folder is left to APP-01 and EDT-01.
-- Pictures are not decoded here except to check that an added one can be read, with ImageIO. Drawing them is RND-08.
+- Pictures are not decoded here except to check that an added one can be read, with ImageIO. Drawing them is RND-08 and RND-16.
 
 ## 5. UI on macOS
 

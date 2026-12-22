@@ -54,7 +54,7 @@ Different on purpose:
 - **Layout.** Our own force-directed layout in place of Zest's: nodes repel, relationships pull, the focus starts in the middle. It starts from fixed positions and runs a fixed number of steps, so it can be tested. Positions differ from the Java app's.
 - Assumed: the Manhattan Router option is left out. Lines are straight.
 - The settings that animate the layout in the Java app are left out. The background is the system's, and node colours follow the light and dark appearance, except that the focus stays marked (D-2, D-12).
-- Assumed: like the Navigator (NAV-01) the Visualiser is a window of its own that shows the front model window's selection. It is a normal window, not a floating panel, because it needs room.
+- Assumed: like the Navigator (NAV-02) the Visualiser is a window of its own that shows the front model window's selection. It is a normal window, not a floating panel, because it needs room.
 
 ## 5. UI on macOS
 
@@ -63,7 +63,7 @@ Different on purpose:
 - Window > Visualiser with ⌥⌘6, the Java app's shortcut on a Mac. One window for the app; its title names the model.
 - Toolbar: Back, Home, Pin, Layout, and a Filters menu with the sub-menus Depth, Viewpoint Filter, Element Filter, Relationship Filter and Direction, as standard menus with check marks. Under the toolbar the bar of section 4.
 - The graph: scrolls and zooms with the trackpad as a view does. Nodes can be selected and dragged; a drag moves the node only on screen. The context menu of a node has Go Into, Select in Model Tree and Show in Inspector.
-- Export As Image… uses EXP-01's export with its save panel. Copy As Image puts a PNG and a PDF on the pasteboard.
+- Export As Image… uses APP-05's export with its formats and save panel (PNG from EXP-01, PDF and SVG from EXP-02). Copy As Image puts the picture on the pasteboard as APP-05 does for a view.
 - It is drawn through the drawing interface of RND-01 and reuses RND-09 for the lines. It is not the canvas of CNV-01: no palette, no handles, no change to the model.
 - Accessibility: every node is an element with its name and type as label and "focus" as value where it applies; every line an element that reads "Client assigned to Insurant". Tab and the arrow keys move between nodes, Return goes into the selected node. The italic focus is also marked without colour, by a thicker border, for increased contrast.
 
@@ -73,7 +73,7 @@ None: the Java app has no command-line option for the Visualiser.
 
 ## 7. File compatibility
 
-None: nothing is read from or written to a model file. An exported picture is a PNG, PDF or SVG as EXP-01 writes them.
+None: nothing is read from or written to a model file. An exported picture is a PNG, PDF or SVG as EXP-01 and EXP-02 write them.
 
 ## 8. Localization
 

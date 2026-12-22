@@ -1,6 +1,6 @@
 # RND-14 The legend
 
-Milestone: M2 · Depends on: RND-04, RND-05, RND-06, RND-07, RND-12 · Introduces: the legend figure and its options
+Milestone: M2 · Depends on: RND-04, RND-05, RND-06, RND-07, RND-16 · Introduces: the legend figure and its options; the icons of the 11 relationships
 
 ## 1. Goal
 
@@ -16,6 +16,7 @@ There is no window yet. The spec's picture test draws each legend on its own.
 4. Open "By name, no colours". The elements are in one alphabetical run, the relationships after them, and the icons have no fill.
 5. Open "Specializations". A specialization has its own row with its own name, and its image as the icon when it has one.
 6. Open "Elements only". No relationship rows.
+7. Open "Relationships only". Eleven rows in one column, each with the small slanted line of its relationship: solid, dashed or dotted, with its arrow, diamond or ball, as in the Java picture.
 
 ## 3. Data model
 
@@ -39,7 +40,7 @@ Under `com.archimatetool.editor/src/com/archimatetool/editor/`:
 
 **Where.** Only on an ArchiMate view. On a sketch or canvas view the box is drawn and stays empty.
 
-**The box.** Drawn like any rectangle figure of RND-03: fill, gradient, opacity, line. A legend has no text of its own, no label expression, no image, no text alignment and no border type.
+**The box.** Drawn like any rectangle figure of RND-03, with the gradient of RND-16: fill, gradient, opacity, line. A legend has no text of its own, no label expression, no image, no text alignment and no border type.
 
 **Rows.** Every ArchiMate object and connection on the view counts, nested ones too.
 
@@ -59,8 +60,10 @@ Under `com.archimatetool.editor/src/com/archimatetool/editor/`:
 - `iconX = box.x + 5`, `textX = iconX + 26`, `y = box.y + 5`.
 - For each row: `midY = y + rowHeight / 2`. The icon is drawn at an origin that differs per type: the table in `LegendGraphics.drawIcon`, copied as it is, for example `(iconX + 8, midY - 8)` for a business actor and `(iconX + 4, midY - 7)` for every relationship. The label is drawn in one line at `(textX, y + max(0, (22 - fontHeight) / 2))`, in the note's font colour. Then `y += rowHeight`.
 - A new column starts when the row's index is a multiple of the rows per column: `y` goes back to `box.y + 5`, and `iconX` and `textX` move right by the widest label of the column just finished plus 31, plus the width offset.
-- A specialization with an image shows that image as a 16 by 16 icon at `(iconX + 4, midY - 8)`.
+- A specialization with an image shows that image as a 16 by 16 icon at `(iconX + 4, midY - 8)`. The picture is handed to the figure, as a user's image is to any figure; EXP-01 reads it from the model.
 - The content's size: width from the box's left edge to the end of the widest label of the last column, plus 5; height the top margin, the rows of the tallest column, and 5 more. A legend whose stored size is smaller cuts its content off; nothing wraps.
+
+**Relationship icons.** Each is a line one unit wide from `(x, y + 13)` to `(x + 13, y)`, with `(x, y)` the origin, in the icon colour, with a small mark at one end. For example: serving has an open arrow of 5 at the top right; composition a filled square of 4 at the bottom left and aggregation a hollow one; assignment a filled arrow and a ball; flow a dash of 3 and 1.5 with a filled arrow; influence the same dash with an open arrow and a small plus; access and realization a dash of 1.5. The eleven drawings are taken call by call from the `drawIcon` of each class in `diagram/figures/connections/`.
 
 **When.** The rows are worked out again when the legend's feature changes, when an ArchiMate object or connection is added to or removed from the view, and when the specialization of a concept on the view changes. This spec builds them on every draw.
 
@@ -70,7 +73,7 @@ Under `com.archimatetool.editor/src/com/archimatetool/editor/`:
 
 - The Java app lets the user rename a type's label in its legend settings (`legendLabel_<type>`) and set the defaults of a new legend. *Assumed:* neither is in this spec; the label is the type's display name.
 - *Assumed:* the user's default fill is the default fill RND-03 gives a type. Until the app has colour settings of its own, user and core look the same.
-- *Assumed:* this spec draws the icons of the 11 relationships, ported from the `getIconDelegate()` of the classes in `diagram/figures/connections/`. PLAN.md gives them to no earlier spec, and RND-09 is not among this spec's dependencies.
+- This spec draws the icons of the 11 relationships, ported from the `getIconDelegate()` of the classes in `diagram/figures/connections/`. RND-09 leaves them to the legend. A legend uses no label expression, so RND-12 is not needed here.
 
 ## 5. UI on macOS
 
@@ -82,7 +85,7 @@ None.
 
 ## 7. File compatibility
 
-Reads the feature `legend`. Writing the options back gives the Java app's text, in its order of parts, so a model that is not changed saves to the same bytes (P3). No model in the corpus has a legend, so this spec adds the corpus model `legend.archimate`, written by hand, and its reference output from `scripts/reference.sh --model legend`. Its five views are those of section 2; each holds elements of every layer, a junction, a group, relationships of four types, one specialization with an image and one without, and one legend.
+Reads the feature `legend`. Writing the options back gives the Java app's text, in its order of parts, so a model that is not changed saves to the same bytes (P3). No model in the corpus has a legend, so this spec adds the corpus model `legend.archimate`, written by hand, and its reference output from `scripts/reference.sh --model legend`. Its six views are those of section 2; each holds elements of every layer, a junction, a group, relationships of all 11 types, one specialization with an image and one without, and one legend.
 
 ## 8. Localization
 
