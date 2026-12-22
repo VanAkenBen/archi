@@ -146,7 +146,6 @@ Where the documents made no choice, a spec takes the simplest reading and marks 
 - **Licence of ported Draw2D code** (RND-10, RND-11, RND-13). The routers, anchors and label locators are ports of code under the Eclipse Public License 2.0. This repository is MIT and the fork is public.
 - **How a model lives in memory** (MDL-01). Assumed: model classes are `@Observable`, not `Sendable` and not tied to an actor; the app keeps a model on the main actor. Every later spec builds on this.
 - **Unknown content against byte-exact saves** (FMT-05, P3 against P10). Assumed: unknown attributes and elements are kept only in files that state model version 5.0.0 or later; in older files they are dropped, as the Java app does.
-- **Keys on the canvas** (the table is in CNV-23; CNV-19, CNV-02 and CNV-05 follow it). Assumed: Tab steps through the items in reading order, the arrow keys move the selected ones, and Control-Tab leaves the canvas. The Java app's selection with the arrow keys is not carried over.
 
 **Other points**
 
