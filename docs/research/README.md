@@ -300,6 +300,7 @@ Questions 1, 2, 3, 4, 5 and 8 were answered on 2026-12-21 (D-3, D-4, D-7, D-5, D
 | [plug-ins-and-cli.md](plug-ins-and-cli.md) | Every feature plug-in, the command line, the HTML report, help | Verified; a few points marked inferred |
 | [tests-and-fixtures.md](tests-and-fixtures.md) | The Java tests, fixtures, gaps, the Java app as oracle | Counts exact; the portable/not-portable split is a judgement; nothing was run |
 | [text-layout.md](text-layout.md) | What D-12 means for fonts and text, and what it changes in the plan (FND-03, 2026-12-22) | Font strings checked against the corpus and the SWT library inside the released Java app; no text was measured or compared |
+| [canvas-technology.md](canvas-technology.md) | Three ways to build the diagram view, measured on 2,000 boxes and 3,000 lines, with a recommendation (FND-04, 2026-12-22) | Built and measured on this Mac while other work kept it busy; a pinch on a trackpad and VoiceOver itself were not tried |
 
 Nothing was built or run for this research. Before RND-02, RND-10 and RND-11 are written, read the GEF 3.29 fork's source for text wrapping and routing.
 
