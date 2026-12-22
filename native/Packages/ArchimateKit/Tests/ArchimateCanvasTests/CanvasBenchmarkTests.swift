@@ -1,0 +1,30 @@
+import ArchimateCanvas
+import Testing
+
+/// L4 (FND-04): the first draw of the generated view, and a scripted scroll, zoom and drag.
+/// Each test opens a window for a few seconds; it takes neither the keyboard nor the mouse.
+/// The targets are for a release build: `swift test -c release`.
+@MainActor
+@Suite(.serialized, .timeLimit(.minutes(2)))
+struct CanvasBenchmarkTests {
+    @Test func drawingView() async {
+        await check(.drawingView)
+    }
+
+    @Test func layers() async {
+        await check(.layers)
+    }
+
+    @Test func swiftUICanvas() async {
+        await check(.swiftUICanvas)
+    }
+
+    private func check(_ candidate: SpikeCandidate) async {
+        let result = await CanvasBenchmark.run(candidate)
+        print(result.summary)
+        #expect(result.firstDraw < 200, "The first draw took \(result.firstDraw) ms")
+        for (name, timing) in [("scroll", result.scroll), ("zoom", result.zoom), ("drag", result.drag)] {
+            #expect(timing.percentile95 < 16, "\(name): 95 of 100 frames took up to \(timing.percentile95) ms")
+        }
+    }
+}

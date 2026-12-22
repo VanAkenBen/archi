@@ -31,5 +31,6 @@ let package = Package(
             ]
         ),
         .testTarget(name: "ArchimateModelTests", dependencies: ["ArchimateModel"]),
+        .testTarget(name: "ArchimateCanvasTests", dependencies: ["ArchimateCanvas"]),
     ]
 )
