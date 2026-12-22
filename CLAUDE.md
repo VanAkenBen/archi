@@ -25,7 +25,7 @@ Taken over from Swift Business Studio.
 - **Few subagents.** Do the work and verify it yourself in the main thread. Use a subagent only for a genuinely independent, large piece of work, and almost never for verification.
 - **Questions to the owner** always go in a numbered list, each understandable without opening the spec.
 - **Native SwiftUI with standard controls.** No custom-drawn buttons, tabs or fields. AppKit only where SwiftUI is not enough, such as the canvas.
-- **Accessibility on every screen:** VoiceOver, full keyboard access and increased contrast. From APP-01 on, the UI test of every screen also runs Apple's accessibility audit (`performAccessibilityAudit()`). It may ignore one issue, the missing description of the window's container group, which SwiftUI makes itself; any other exception needs a comment that says why.
+- **Accessibility on every screen:** VoiceOver, full keyboard access and increased contrast. From APP-01 on, the UI test of every screen also runs Apple's accessibility audit (`performAccessibilityAudit()`), once in the light and once in the dark appearance. It may ignore one issue, the missing description of the window's container group, which SwiftUI makes itself; any other exception needs a comment that says why.
 - **String Catalogs from day one,** with generated symbols. English only for now.
 - **Clean up after every session.** Once the session's branch is merged into `dev`, delete the branch, remove its worktree and stop anything the session started: the app, test runners, simulators, the Java app. Leave nothing running or dangling for the next session.
 
