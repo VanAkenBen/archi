@@ -12,7 +12,7 @@ Spec files go in `docs/specs/<prefix in lower case>/<ID>-<short-name>.md` and fo
 |---|---|---|---|---|---|---|---|
 | 1 | FND-01 | Repository, workspace and rules | First | Built | – | A guard against pushing our working files; `CLAUDE.md`; folder `native/` with the Xcode workspace, the packages (Model, ModelIO, Rendering, Canvas, Features), the Mac app target and the command-line target; String Catalog; test targets | M0 |
 | 2 | FND-02 | Reference output from the Java app | First | Built | FND-01 | Model corpus (the repo's fixtures, old-format models, one large generated model); script that runs the Java app's command line; reference output: canonical saves, CSV, exchange XML, view pictures, element bounds | M0 |
-| 3 | FND-03 | Spike: wrap text like the Java app | First | Specified | FND-02 | Decision on text layout; parsing of SWT font strings; the Mac font scaling | M0 |
+| 3 | FND-03 | Font strings and text layout | First | Specified | FND-02 | The font-string value: an SWT font string, read and written back unchanged; the report on text layout after D-12 | M0 |
 | 4 | FND-04 | Spike: canvas technology and speed | First | Specified | FND-01 | Decision on the canvas technology; drawing benchmark with 2,000 objects | M0 |
 | 5 | MDL-01 | Model core | First | Planned | FND-01 | Model, Folder and folder types, Element with its 61 types (layer and aspect), ids, defaults, containment | M1 |
 | 6 | MDL-02 | Relationships, views and diagram objects | First | Planned | MDL-01 | Relationship with its 11 types; View (ArchiMate); diagram object, group, note, image, view reference; connection, bendpoint, bounds; reference bookkeeping | M1 |
@@ -26,8 +26,8 @@ Spec files go in `docs/specs/<prefix in lower case>/<ID>-<short-name>.md` and fo
 | 14 | FMT-04 | Old models, later versions and unknown content | First | Planned | FMT-02 | Rename table for old types; the five repairs; version check; unknown content kept through a save | M1 |
 | 15 | MDL-07 | The integrity check | First | Planned | MDL-04, MDL-05 | Model check that gates a save | M1 |
 | 16 | CLI-01 | Command line: load, save, new | First | Planned | FMT-03, FMT-04, MDL-07 | Command-line tool; `--loadModel`, `--saveModel`, `--createEmptyModel` | M1 |
-| 17 | RND-01 | Drawing interface, colours and fonts | First | Planned | MDL-02, FND-04 | Drawing interface; Core Graphics back end; colour and font-string values; Mac font scaling | M2 |
-| 18 | RND-02 | Text layout | First | Planned | RND-01, FND-03 | Wrapping, alignment and text position | M2 |
+| 17 | RND-01 | Drawing interface, colours and fonts | First | Planned | MDL-02, FND-04 | Drawing interface; Core Graphics back end; colour values; the font to draw with: the system font by default, a file's own font as stored (D-12) | M2 |
+| 18 | RND-02 | Text layout | First | Planned | RND-01, FND-03 | Text laid out by the system, with its own line breaks (D-12); alignment and text position | M2 |
 | 19 | RND-03 | Figure base, shared shapes and defaults | First | Planned | RND-02, MDL-05 | Figure protocol; the eight shared shapes; gradient, line styles, custom image placement; defaults per type (size, colours, alignment) | M2 |
 | 20 | RND-04 | Element figures: business | First | Planned | RND-03 | Figures, icons and variants of the 13 business types | M2 |
 | 21 | RND-05 | Element figures: application and strategy | First | Planned | RND-03 | Figures, icons and variants of 13 types | M2 |
@@ -91,7 +91,7 @@ Spec files go in `docs/specs/<prefix in lower case>/<ID>-<short-name>.md` and fo
 
 | Milestone | Specs | Done when |
 |---|---|---|
-| M0 Foundation | 4 | The workspace builds an empty Mac app, reference output exists for the corpus, and both spikes have an answer |
+| M0 Foundation | 4 | The workspace builds an empty Mac app, reference output exists for the corpus, and the questions on text layout and canvas technology have an answer |
 | M1 Model and files | 12 | Every file in the corpus loads and saves byte for byte like the Java app, from the command line |
 | M2 Viewer | 19 | The app opens any model and every view has the Java app's layout |
 | M3 Editing the model | 10 | A model can be built and changed without a diagram, saved, and opened in the Java app |
@@ -101,13 +101,13 @@ Spec files go in `docs/specs/<prefix in lower case>/<ID>-<short-name>.md` and fo
 ## Needs from outside
 
 - **M0:** the released Java app 5.12.1 on this Mac (D-6). No Java toolchain.
-- **M2:** the source of the GEF 3.29 fork that Archi builds against, read before RND-02, RND-10 and RND-11 are written. Draw2D's text wrapping and routers are not in this repo.
+- **M2:** the source of the GEF 3.29 fork that Archi builds against, read before RND-10 and RND-11 are written. Draw2D's routers are not in this repo. Its text wrapping is not ported (D-12).
 - **M5:** the Open Group schemas and the HTML report's web files, both already in this repo.
 
 ## Notes on order
 
 - Files come before pictures and pictures before editing, so each layer is checked against the Java app before the next builds on it.
-- The two spikes come first because their answers shape RND-02 and CNV-01, the two specs most likely to be wrong.
+- FND-03 and FND-04 come first because their answers shape RND-02 and CNV-01. Since D-12 the system lays out text, which makes RND-02 small; CNV-01 is still the spec most likely to be wrong.
 - The four element-figure specs (RND-04 to RND-07) and RND-08, RND-09 and RND-12 do not depend on each other and can be built in parallel sessions. So can most of M3 after EDT-01 and most of M5.
 - MDL-06 is in M1 although sketch and canvas views are edited only in M5: without those classes a file that holds one cannot be saved.
 - CLI-02 comes last because it only exposes what the other M5 specs build.
