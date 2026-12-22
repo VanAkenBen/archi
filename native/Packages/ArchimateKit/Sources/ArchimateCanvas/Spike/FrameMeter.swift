@@ -5,7 +5,7 @@ import AppKit
 /// `awake` runs from the moment the main run loop wakes up to the moment it goes back to sleep, which is
 /// after Core Animation has sent the frame off: handling the event, drawing and the commit, by the clock.
 /// `processor` is the processor time the main thread used meanwhile. On a quiet Mac the two are close;
-/// when other work keeps the processor busy, only `processor` says what the candidate itself costs.
+/// when other work keeps the processor busy, only `processor` says what the canvas itself costs.
 /// Neither covers what the window server does with the frame afterwards.
 @MainActor
 public final class FrameMeter {

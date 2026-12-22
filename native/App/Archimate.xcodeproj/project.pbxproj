@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		A1000000000000000000B009 /* ArchimateModel in Frameworks */ = {isa = PBXBuildFile; productRef = A1000000000000000000B008 /* ArchimateModel */; };
 		A1000000000000000000C009 /* ArchimateModel in Frameworks */ = {isa = PBXBuildFile; productRef = A1000000000000000000C008 /* ArchimateModel */; };
-		A1000000000000000000D009 /* ArchimateCanvas in Frameworks */ = {isa = PBXBuildFile; productRef = A1000000000000000000D008 /* ArchimateCanvas */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -20,21 +19,12 @@
 			remoteGlobalIDString = A1000000000000000000B001;
 			remoteInfo = Archimate;
 		};
-		A1000000000000000000E00B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A1000000000000000000A001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = A1000000000000000000D001;
-			remoteInfo = CanvasSpike;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		A1000000000000000000A005 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
 		A1000000000000000000A008 /* Archimate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Archimate.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1000000000000000000A009 /* ArchimateUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ArchimateUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		A1000000000000000000A00D /* CanvasSpike.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CanvasSpike.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A1000000000000000000A00F /* CanvasSpikeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CanvasSpikeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -46,16 +36,6 @@
 		A1000000000000000000A007 /* ArchimateUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = ArchimateUITests;
-			sourceTree = "<group>";
-		};
-		A1000000000000000000A00E /* CanvasSpike */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = CanvasSpike;
-			sourceTree = "<group>";
-		};
-		A1000000000000000000A010 /* CanvasSpikeUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = CanvasSpikeUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -73,17 +53,6 @@
 				A1000000000000000000C009 /* ArchimateModel in Frameworks */,
 			);
 		};
-		A1000000000000000000D003 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			files = (
-				A1000000000000000000D009 /* ArchimateCanvas in Frameworks */,
-			);
-		};
-		A1000000000000000000E003 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			files = (
-			);
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -93,8 +62,6 @@
 				A1000000000000000000A004 /* Config */,
 				A1000000000000000000A006 /* Archimate */,
 				A1000000000000000000A007 /* ArchimateUITests */,
-				A1000000000000000000A00E /* CanvasSpike */,
-				A1000000000000000000A010 /* CanvasSpikeUITests */,
 				A1000000000000000000A003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -104,8 +71,6 @@
 			children = (
 				A1000000000000000000A008 /* Archimate.app */,
 				A1000000000000000000A009 /* ArchimateUITests.xctest */,
-				A1000000000000000000A00D /* CanvasSpike.app */,
-				A1000000000000000000A00F /* CanvasSpikeUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -166,48 +131,6 @@
 			productReference = A1000000000000000000A009 /* ArchimateUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
-		A1000000000000000000D001 /* CanvasSpike */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A1000000000000000000D005 /* Build configuration list for PBXNativeTarget "CanvasSpike" */;
-			buildPhases = (
-				A1000000000000000000D002 /* Sources */,
-				A1000000000000000000D003 /* Frameworks */,
-				A1000000000000000000D004 /* Resources */,
-			);
-			buildRules = (
-			);
-			fileSystemSynchronizedGroups = (
-				A1000000000000000000A00E /* CanvasSpike */,
-			);
-			name = CanvasSpike;
-			packageProductDependencies = (
-				A1000000000000000000D008 /* ArchimateCanvas */,
-			);
-			productName = CanvasSpike;
-			productReference = A1000000000000000000A00D /* CanvasSpike.app */;
-			productType = "com.apple.product-type.application";
-		};
-		A1000000000000000000E001 /* CanvasSpikeUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A1000000000000000000E005 /* Build configuration list for PBXNativeTarget "CanvasSpikeUITests" */;
-			buildPhases = (
-				A1000000000000000000E002 /* Sources */,
-				A1000000000000000000E003 /* Frameworks */,
-				A1000000000000000000E004 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				A1000000000000000000E00A /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				A1000000000000000000A010 /* CanvasSpikeUITests */,
-			);
-			name = CanvasSpikeUITests;
-			productName = CanvasSpikeUITests;
-			productReference = A1000000000000000000A00F /* CanvasSpikeUITests.xctest */;
-			productType = "com.apple.product-type.bundle.ui-testing";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -224,13 +147,6 @@
 					A1000000000000000000C001 = {
 						CreatedOnToolsVersion = 27.3;
 						TestTargetID = A1000000000000000000B001;
-					};
-					A1000000000000000000D001 = {
-						CreatedOnToolsVersion = 27.3;
-					};
-					A1000000000000000000E001 = {
-						CreatedOnToolsVersion = 27.3;
-						TestTargetID = A1000000000000000000D001;
 					};
 				};
 			};
@@ -250,8 +166,6 @@
 			targets = (
 				A1000000000000000000B001 /* Archimate */,
 				A1000000000000000000C001 /* ArchimateUITests */,
-				A1000000000000000000D001 /* CanvasSpike */,
-				A1000000000000000000E001 /* CanvasSpikeUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -263,16 +177,6 @@
 			);
 		};
 		A1000000000000000000C004 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			files = (
-			);
-		};
-		A1000000000000000000D004 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			files = (
-			);
-		};
-		A1000000000000000000E004 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
 			);
@@ -290,16 +194,6 @@
 			files = (
 			);
 		};
-		A1000000000000000000D002 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			files = (
-			);
-		};
-		A1000000000000000000E002 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			files = (
-			);
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -307,11 +201,6 @@
 			isa = PBXTargetDependency;
 			target = A1000000000000000000B001 /* Archimate */;
 			targetProxy = A1000000000000000000C00B /* PBXContainerItemProxy */;
-		};
-		A1000000000000000000E00A /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = A1000000000000000000D001 /* CanvasSpike */;
-			targetProxy = A1000000000000000000E00B /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -514,80 +403,6 @@
 			};
 			name = Release;
 		};
-		A1000000000000000000D006 /* Debug configuration for PBXNativeTarget "CanvasSpike" */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER).canvasspike";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-			};
-			name = Debug;
-		};
-		A1000000000000000000D007 /* Release configuration for PBXNativeTarget "CanvasSpike" */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER).canvasspike";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-			};
-			name = Release;
-		};
-		A1000000000000000000E006 /* Debug configuration for PBXNativeTarget "CanvasSpikeUITests" */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER).canvasspike.uitests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				TEST_TARGET_NAME = CanvasSpike;
-			};
-			name = Debug;
-		};
-		A1000000000000000000E007 /* Release configuration for PBXNativeTarget "CanvasSpikeUITests" */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER).canvasspike.uitests";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				STRING_CATALOG_GENERATE_SYMBOLS = NO;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				TEST_TARGET_NAME = CanvasSpike;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -615,22 +430,6 @@
 			);
 			defaultConfigurationName = Release;
 		};
-		A1000000000000000000D005 /* Build configuration list for PBXNativeTarget "CanvasSpike" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A1000000000000000000D006 /* Debug configuration for PBXNativeTarget "CanvasSpike" */,
-				A1000000000000000000D007 /* Release configuration for PBXNativeTarget "CanvasSpike" */,
-			);
-			defaultConfigurationName = Release;
-		};
-		A1000000000000000000E005 /* Build configuration list for PBXNativeTarget "CanvasSpikeUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A1000000000000000000E006 /* Debug configuration for PBXNativeTarget "CanvasSpikeUITests" */,
-				A1000000000000000000E007 /* Release configuration for PBXNativeTarget "CanvasSpikeUITests" */,
-			);
-			defaultConfigurationName = Release;
-		};
 /* End XCConfigurationList section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -641,10 +440,6 @@
 		A1000000000000000000C008 /* ArchimateModel */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ArchimateModel;
-		};
-		A1000000000000000000D008 /* ArchimateCanvas */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = ArchimateCanvas;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

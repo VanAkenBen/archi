@@ -1,13 +1,11 @@
 import AppKit
 @testable import ArchimateCanvas
 import PDFKit
-import SwiftUI
 import Testing
 
-/// FND-04: the yes-or-no answers of the report, as far as they can be checked without real input.
+/// FND-04: the yes-or-no answers of the report for the canvas that was chosen (D-15).
 /// Each test opens a window for a moment and gives its view mouse events of its own making;
-/// it takes neither the keyboard nor the mouse. SwiftUI answers only to real input, so candidate C's
-/// elements, editing and dragging are checked by `CanvasSpikeUITests` in the app project.
+/// it takes neither the keyboard nor the mouse.
 @MainActor
 @Suite(.serialized, .timeLimit(.minutes(1)))
 struct CanvasCapabilityTests {
@@ -27,12 +25,11 @@ struct CanvasCapabilityTests {
 
     // MARK: VoiceOver
 
-    @Test(arguments: [SpikeCandidate.drawingView, .layers])
-    func givesVoiceOverAnElementPerBox(candidate: SpikeCandidate) throws {
-        let driver = show(candidate)
+    @Test func givesVoiceOverAnElementPerBox() throws {
+        let scrollView = show()
         defer { close() }
 
-        let labels = accessibilityLabels(under: driver.view)
+        let labels = accessibilityLabels(under: scrollView)
         let visible = model.scene.boxes(in: CGRect(x: 0, y: 0, width: 1_000, height: 700))
         for index in visible.sorted().prefix(3) {
             #expect(labels.contains(model.scene.boxes[index].name), "No element named \(model.scene.boxes[index].name)")
@@ -42,14 +39,13 @@ struct CanvasCapabilityTests {
 
     // MARK: Editing in place
 
-    @Test(arguments: [SpikeCandidate.drawingView, .layers])
-    func editsANameInPlaceAtTheZoom(candidate: SpikeCandidate) throws {
-        let driver = show(candidate, zoom: 2)
+    @Test func editsANameInPlaceAtTheZoom() throws {
+        let scrollView = show(zoom: 2)
         defer { close() }
         let box = 1
         let frame = model.scene.boxes[box].frame
 
-        let centre = windowPoint(CGPoint(x: frame.midX, y: frame.midY), driver: driver)
+        let centre = windowPoint(CGPoint(x: frame.midX, y: frame.midY), in: scrollView)
         press(at: centre)
         press(at: centre, clicks: 2)
 
@@ -71,18 +67,17 @@ struct CanvasCapabilityTests {
 
     // MARK: Marquee and drag
 
-    @Test(arguments: [SpikeCandidate.drawingView, .layers])
-    func selectsWithAMarqueeAndDrags(candidate: SpikeCandidate) throws {
-        let driver = show(candidate)
+    @Test func selectsWithAMarqueeAndDrags() throws {
+        let scrollView = show()
         defer { close() }
 
         // From an empty corner over the first boxes.
         let area = CGRect(x: 5, y: 5, width: 600, height: 400)
         let expected = model.scene.boxes(in: area)
         try #require(expected.isEmpty == false)
-        press(at: windowPoint(area.origin, driver: driver), dragAlong: [
-            windowPoint(CGPoint(x: 300, y: 200), driver: driver),
-            windowPoint(CGPoint(x: area.maxX, y: area.maxY), driver: driver),
+        press(at: windowPoint(area.origin, in: scrollView), dragAlong: [
+            windowPoint(CGPoint(x: 300, y: 200), in: scrollView),
+            windowPoint(CGPoint(x: area.maxX, y: area.maxY), in: scrollView),
         ])
         #expect(model.selection == expected)
 
@@ -90,9 +85,9 @@ struct CanvasCapabilityTests {
         let first = try #require(expected.min())
         let before = model.scene.boxes[first].frame
         let grip = CGPoint(x: before.midX, y: before.midY)
-        press(at: windowPoint(grip, driver: driver), dragAlong: [
-            windowPoint(CGPoint(x: grip.x + 20, y: grip.y + 10), driver: driver),
-            windowPoint(CGPoint(x: grip.x + 40, y: grip.y + 30), driver: driver),
+        press(at: windowPoint(grip, in: scrollView), dragAlong: [
+            windowPoint(CGPoint(x: grip.x + 20, y: grip.y + 10), in: scrollView),
+            windowPoint(CGPoint(x: grip.x + 40, y: grip.y + 30), in: scrollView),
         ])
         let after = model.scene.boxes[first].frame
         #expect(abs(after.minX - before.minX - 40) < 1 && abs(after.minY - before.minY - 30) < 1, "Moved from \(before) to \(after)")
@@ -101,38 +96,11 @@ struct CanvasCapabilityTests {
 
     // MARK: PDF with the same code
 
-    /// A's draw method and C's canvas draw into a PDF as they draw on screen, and the labels arrive as text.
-    @Test(arguments: [SpikeCandidate.drawingView, .swiftUICanvas])
-    func drawsIntoAPDFAsText(candidate: SpikeCandidate) throws {
+    /// The code that draws the screen draws into a PDF too, and the labels arrive as text.
+    @Test func drawsIntoAPDFAsText() throws {
         let scene = model.scene
-        let page = CGRect(origin: .zero, size: scene.size)
-        let data: Data
-        if candidate == .drawingView {
-            data = SceneRenderer().pdfData(for: scene)
-        } else {
-            let state = SwiftUICanvasState(model: model)
-            state.visible = page
-            let renderer = ImageRenderer(content: SceneCanvas(state: state).frame(width: page.width, height: page.height))
-            var rendered = Data()
-            renderer.render { _, draw in
-                rendered = pdf(page, draw)
-            }
-            data = rendered
-        }
+        let data = SceneRenderer().pdfData(for: scene)
         #expect(labelsAsText(in: data, of: scene) == scene.boxes.count)
-    }
-
-    /// B's layers hold pictures. Rendered into a PDF they give no text, so a file needs other code than the screen.
-    @Test func layersDoNotDrawIntoAPDFAsText() throws {
-        let driver = show(.layers)
-        defer { close() }
-        let canvas = try #require((driver as? CanvasScrollView)?.canvas)
-        let layers = try #require(canvas.subviews.first?.layer)
-        let page = CGRect(origin: .zero, size: model.scene.size)
-        let data = pdf(page) { context in
-            layers.render(in: context)
-        }
-        #expect(labelsAsText(in: data, of: model.scene) == 0)
     }
 
     /// How many labels a PDF holds as text. Every label ends in its own number; that number as a word counts.
@@ -143,18 +111,18 @@ struct CanvasCapabilityTests {
 
     // MARK: Helpers
 
-    private func show(_ candidate: SpikeCandidate, zoom: Double = 1) -> any CanvasDriver {
-        model.zoom = zoom
-        let driver = CanvasBenchmark.makeDriver(candidate, model: model)
+    /// Puts the canvas in the window, showing the diagram's top left corner at `zoom`.
+    private func show(zoom: Double = 1) -> CanvasScrollView {
+        let scrollView = CanvasScrollView(model: model)
         act { [window] in
-            window.contentView = driver.view
+            window.contentView = scrollView
             window.orderFrontRegardless()
             window.makeKey()
         }
         act {
-            driver.show(CGPoint(x: 500 / zoom, y: 350 / zoom), zoom: zoom)
+            scrollView.show(CGPoint(x: 500 / zoom, y: 350 / zoom), zoom: zoom)
         }
-        return driver
+        return scrollView
     }
 
     private func close() {
@@ -177,10 +145,12 @@ struct CanvasCapabilityTests {
     }
 
     /// Where a point of the diagram is in the window, with the view showing the diagram's top left corner.
-    private func windowPoint(_ point: CGPoint, driver: any CanvasDriver) -> CGPoint {
-        let view = driver.view
-        let fromTop = point.y * model.zoom
-        return view.convert(CGPoint(x: point.x * model.zoom, y: view.isFlipped ? fromTop : view.bounds.height - fromTop), to: nil)
+    private func windowPoint(_ point: CGPoint, in scrollView: CanvasScrollView) -> CGPoint {
+        let zoom = scrollView.magnification
+        let fromTop = point.y * zoom
+        return scrollView.convert(
+            CGPoint(x: point.x * zoom, y: scrollView.isFlipped ? fromTop : scrollView.bounds.height - fromTop), to: nil
+        )
     }
 
     /// A press of the mouse button at a point of the window, dragged along `path` if there is one.
@@ -221,19 +191,6 @@ struct CanvasCapabilityTests {
                 }
             }
         }
-    }
-
-    private func pdf(_ page: CGRect, _ draw: (CGContext) -> Void) -> Data {
-        let data = NSMutableData()
-        var box = page
-        guard let consumer = CGDataConsumer(data: data), let context = CGContext(consumer: consumer, mediaBox: &box, nil) else {
-            return Data()
-        }
-        context.beginPDFPage(nil)
-        draw(context)
-        context.endPDFPage()
-        context.closePDF()
-        return data as Data
     }
 
     /// The labels of every accessibility element below a view, as VoiceOver finds them.

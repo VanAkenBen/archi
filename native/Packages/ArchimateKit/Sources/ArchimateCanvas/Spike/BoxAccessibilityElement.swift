@@ -4,9 +4,9 @@ import AppKit
 /// Both are read from the canvas when asked, so they follow a move, a rename, a scroll and a zoom.
 final class BoxAccessibilityElement: NSAccessibilityElement {
     private let index: Int
-    private weak var canvas: InteractiveCanvasView?
+    private weak var canvas: DrawingCanvasView?
 
-    init(index: Int, canvas: InteractiveCanvasView) {
+    init(index: Int, canvas: DrawingCanvasView) {
         self.index = index
         self.canvas = canvas
         super.init()

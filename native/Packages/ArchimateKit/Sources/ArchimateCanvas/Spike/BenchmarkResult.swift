@@ -1,6 +1,6 @@
 import Foundation
 
-/// What the benchmark measured for one candidate. Times are in milliseconds, memory in bytes.
+/// What the benchmark measured. Times are in milliseconds, memory in bytes.
 public struct BenchmarkResult: Sendable {
     /// The cost per frame of one scripted interaction, on the main thread.
     public struct Timing: Sendable {
@@ -8,7 +8,7 @@ public struct BenchmarkResult: Sendable {
         public let median: Double
         public let percentile95: Double
         public let worst: Double
-        /// Processor time: what the candidate itself costs, also when the Mac is busy with other work.
+        /// Processor time: what the canvas itself costs, also when the Mac is busy with other work.
         public let processorMedian: Double
         public let processorPercentile95: Double
         public let frames: Int
@@ -39,7 +39,6 @@ public struct BenchmarkResult: Sendable {
         }
     }
 
-    public let candidate: SpikeCandidate
     /// By the clock, and in processor time of the main thread.
     public let firstDraw: Double
     public let firstDrawProcessor: Double
@@ -58,7 +57,7 @@ public struct BenchmarkResult: Sendable {
     public var summary: String {
         let megabyte = 1_048_576.0
         return """
-        \(candidate.title) (display at \(Self.text(framesPerSecond, digits: 0)) frames a second, \
+        Canvas benchmark (display at \(Self.text(framesPerSecond, digits: 0)) frames a second, \
         processor \(Self.text(processorIdle * 100, digits: 0))% idle during the run)
           first draw: \(Self.text(firstDraw)) ms; processor time \(Self.text(firstDrawProcessor)) ms
           scroll:     \(scroll.summary)
