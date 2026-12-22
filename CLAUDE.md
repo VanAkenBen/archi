@@ -8,7 +8,7 @@ A native Mac app for ArchiMate models, built next to the Java app Archi in the o
 - `scripts/`: `install-hooks.sh` (the push guard) and `clean.sh` (`/clean`).
 - `.claude/`: `/sync`, `/clean`, three vendored skills and the plugin settings.
 
-`docs/`, `scripts/`, `.claude/` and this file stay on this Mac and never go to GitHub.
+Everything here, the working files included, is pushed to the fork, which is public (D-13). Nothing goes to the original repository.
 
 Read before building: the spec template and the rules for every spec in [docs/specs/README.md](docs/specs/README.md), the scope in [docs/DESIGN.md](docs/DESIGN.md) and the build order in [docs/PLAN.md](docs/PLAN.md). Decisions D-1 onwards in [docs/research/README.md](docs/research/README.md) §8 win over everything else.
 
@@ -43,11 +43,11 @@ The `Archimate` scheme runs the app's UI tests and the package tests listed in i
 
 ## Git
 
-- Feature branches off the local `dev`, named `feat/<spec id in lower case>-<short-name>`, merged locally with a merge commit by `/sync`. Never squash, never fast-forward.
+- Feature branches off `dev`, named `feat/<spec id in lower case>-<short-name>`, pushed to the fork and merged into `dev` through a pull request inside the fork, with a merge commit, by `/sync`. Never squash.
 - `master` mirrors upstream and takes no work of ours.
-- **Nothing is pushed** unless the owner asks (D-8, P11). Then only a clean branch cut from `upstream/master` that holds only `native/` goes to the fork, `origin` (P12). Pushing to `upstream` is disabled in this clone and stays disabled. No pull requests, issues or comments on the original repository.
-- The `pre-push` hook guards this: it refuses any push that is not to `origin`, and any branch whose files or unpublished commits include `docs/`, `scripts/`, `.claude/` or `CLAUDE.md`. `scripts/install-hooks.sh` installs it once per clone, for every worktree. Never skip it with `--no-verify`.
-- **Commit messages** are conventional (`feat(model): …`, `docs(specs): …`) and contain no `#` followed by a number, no link to the original repository and no @name: once published, GitHub shows such references to the original project.
+- **Everything goes to the fork and only there** (D-8, D-13). `origin` is `VanAkenBen/archi`, which is public: never commit a secret. Every `gh` command names it (`--repo VanAkenBen/archi`), because a pull request made in a fork goes to the original repository unless told otherwise. Pushing to `upstream` is disabled in this clone and stays disabled. No pull requests, issues or comments on the original repository; a contribution there is a clean branch with only `native/` (P12), and only when the owner asks.
+- The `pre-push` hook refuses any push that is not to `origin`. `scripts/install-hooks.sh` installs it once per clone, for every worktree. Never skip it with `--no-verify`.
+- **Commit messages** are conventional (`feat(model): …`, `docs(specs): …`) and contain no `#` followed by a number, no link to the original repository and no @name; the same holds for pull request titles and descriptions. GitHub shows such references to the original project. A pull request is merged with the subject `Merge <branch> into dev`, because GitHub's own merge message contains a `#` and a number.
 
 ## Skills
 

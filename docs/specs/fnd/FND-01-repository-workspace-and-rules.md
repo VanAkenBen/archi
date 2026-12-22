@@ -2,6 +2,8 @@
 
 Milestone: M0 · Depends on: – · Introduces: a guard against pushing our working files; `CLAUDE.md`; `native/` with the Xcode workspace, the Swift package, the Mac app and the command-line tool
 
+Changed after building (D-13, 2026-12-22): work is now pushed to the fork. The guard only refuses remotes other than `origin`, and `/sync` merges through a pull request. Click-through steps 6 and 7 and the guard described below are the earlier rule.
+
 ## 1. Goal
 
 The clone is ready to build in. It has the standing rules in `CLAUDE.md`, a guard that keeps our working files off GitHub, and under `native/` an Xcode workspace with one Swift package and a Mac app that launches. Nothing in it does anything yet; every later spec starts from here. The Java project is not touched, and nothing is pushed.
