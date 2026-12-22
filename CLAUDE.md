@@ -6,7 +6,7 @@ A native Mac app for ArchiMate models, built next to the Java app Archi in the o
 - `native/`: the app. `Archimate.xcworkspace` holds the app project (`App/Archimate.xcodeproj`: the app and its UI tests) and one Swift package (`Packages/ArchimateKit`: `ArchimateModel`, `ArchimateIO`, `ArchimateRendering`, `ArchimateCanvas`, `ArchimateFeatures` and the command-line tool `archimate`). The app's name, bundle identifier and signing team are in `App/Config/App.xcconfig`.
 - `docs/`: research, design, plan and specs.
 - `scripts/`: `install-hooks.sh` (the push guard) and `clean.sh` (`/clean`).
-- `.claude/`: `/sync`, `/clean` and the plugin settings.
+- `.claude/`: `/sync`, `/clean`, three vendored skills and the plugin settings.
 
 `docs/`, `scripts/`, `.claude/` and this file stay on this Mac and never go to GitHub.
 
@@ -62,4 +62,4 @@ Load the relevant skill before writing or reviewing that kind of code, every tim
 | Accessibility (VoiceOver, keyboard) | `ios-accessibility` |
 | Localization, String Catalogs (`.xcstrings`) | `ios-localization` |
 
-The plugins are declared in `.claude/settings.json`.
+The plugins are declared in `.claude/settings.json`. `swift-testing-pro`, `ios-accessibility` and `ios-localization` are vendored in `.claude/skills/`; `apple-hig` is installed for the owner's account.
