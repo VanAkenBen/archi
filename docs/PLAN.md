@@ -116,14 +116,13 @@ Spec files go in `docs/specs/<prefix in lower case>/<ID>-<short-name>.md` and fo
 
 ## Open after writing the specs
 
-The 72 specs of M1 to M5 were written in one go on 2026-12-22, before M0 was finished and before FND-04 was decided. Where the documents made no choice, a spec takes the simplest reading and marks it "Assumed:"; the owner confirms or changes those when the spec is built. What follows is about the plan itself. None of it is decided.
+The 72 specs of M1 to M5 were written in one go on 2026-12-22, before M0 was finished and before FND-04 was decided. FND-04 has since been decided as those specs assumed: the canvas is one AppKit view that draws with Core Graphics and Core Text (D-15), so where a spec says "Assumed: P6", read D-15. Where the documents made no choice, a spec takes the simplest reading and marks it "Assumed:"; the owner confirms or changes those when the spec is built. What follows is about the plan itself. None of it is decided.
 
 **To decide before the spec is built**
 
 - **Licence of ported Draw2D code** (RND-10, RND-11, RND-13). The routers, anchors and label locators are ports of code under the Eclipse Public License 2.0. This repository is MIT and the fork is public.
 - **How a model lives in memory** (MDL-01). Assumed: model classes are `@Observable`, not `Sendable` and not tied to an actor; the app keeps a model on the main actor. Every later spec builds on this.
 - **Unknown content against byte-exact saves** (FMT-04, P3 against P10). Assumed: unknown attributes and elements are kept only in files that state model version 5.0.0 or later; in older files they are dropped, as the Java app does.
-- **Canvas technology** (CNV-01 and the RND specs). Written for P6; FND-04 decides.
 
 **Specs that look bigger than 3 to 4 days**
 

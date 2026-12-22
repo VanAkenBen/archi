@@ -4,6 +4,8 @@ Report of 2026-12-22 for FND-04. Three ways to build the diagram view were built
 
 **Recommendation: candidate A,** one AppKit view that draws with Core Graphics and Core Text, hosted in SwiftUI. That is the proposed default P6. The reasons are in §6.
 
+**Decided on 2026-12-22: candidate A (D-15).** The candidates that lost and the `CanvasSpike` scheme were then removed (§7). The commands below that name candidate B or C, the scheme or the files of the three candidates run on commit `e67a70dc2`, the last one that holds all three.
+
 ## 1. The three candidates
 
 All three show the same generated view, take the same mouse and trackpad input, and are chosen from the toolbar of the `CanvasSpike` scheme. Labels use the system font at its standard size (D-12, D-14), which is 13 points on this Mac.
@@ -149,4 +151,15 @@ One point to carry into RND-01 and CNV-01 whatever is chosen: a whole picture of
 
 ## 7. What stays after the decision
 
-The `CanvasSpike` scheme, its app and its UI tests, and the candidates that lost, are removed. The generated view, the chosen candidate and `CanvasBenchmarkTests` for it stay in the `ArchimateCanvas` package, until CNV-01 replaces the candidate with the real canvas and points the benchmark at it.
+After D-15 the `CanvasSpike` scheme, its app and its UI tests, and candidates B and C were removed. What stays, in the `ArchimateCanvas` package under `Spike/`, until CNV-01 replaces the candidate with the real canvas and points the benchmark at it:
+
+- the generated view and candidate A: `DrawingCanvasView` in its scroll view;
+- the benchmark, `CanvasBenchmarkTests/drawingView`, with the targets of the spec;
+- the checks of A's four answers, `CanvasCapabilityTests`, which take neither the keyboard nor the mouse.
+
+```bash
+swift test -c release --package-path native/Packages/ArchimateKit --filter CanvasBenchmarkTests/drawingView
+swift test --package-path native/Packages/ArchimateKit --filter CanvasCapabilityTests
+```
+
+*Checked* after the removal, one run of each. The four checks pass. The benchmark, with the processor 0% idle: first draw 58.0 ms, scroll median 3.7 ms, zoom median 6.8 ms, drag median 1.4 ms, and 17.2 ms of processor time for the slowest zoom frames (95%). That is the picture of §3: on a Mac this busy the zoom check of the benchmark fails, and nothing else does.
