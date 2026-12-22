@@ -1,6 +1,11 @@
 import ArchimateModel
 import Testing
 
-@Test func appVersionHasThreeNumericParts() {
-    #expect(AppVersion.current.wholeMatch(of: /\d+\.\d+\.\d+/) != nil)
+struct AppVersionTests {
+    @Test func currentHasThreeNumericParts() {
+        #expect(
+            AppVersion.current.wholeMatch(of: /\d+\.\d+\.\d+/) != nil,
+            "\(AppVersion.current) is not three numbers separated by dots"
+        )
+    }
 }
