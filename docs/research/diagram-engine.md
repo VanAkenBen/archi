@@ -73,7 +73,7 @@ Four things one might expect do not exist:
 - **Connection to connection:** supported. The relationship's edit part is itself a node, anchored at the midpoint of its line.
 - **Routers,** set per diagram in `D/editparts/AbstractDiagramPart.java`: a fan router (spreads parallel connections) in front of the manual bendpoint router, or the Manhattan router. Manhattan routes are computed every time, never stored, and bendpoint editing is off while it is active.
 - **Bendpoints** are stored as two offsets, one from the source reference point and one from the target's. On screen each becomes a Draw2D relative bendpoint with weight (i+1)/(n+1) (`D/editparts/DiagramConnectionEditPart.java`). A connection from an object to itself gets automatic bendpoints.
-- **Anchors:** chop-box by default; ellipse; rounded rectangle; tab anchors for groups; and an optional global orthogonal anchor (`D/editparts/OrthogonalAnchor.java`, 419 lines).
+- **Anchors:** the orthogonal anchor (`D/editparts/OrthogonalAnchor.java`, 419 lines) is a global setting that is on by default (`USE_ORTHOGONAL_ANCHOR` in `PreferenceInitializer`; corrected 2026-12-22, this line first had it as optional). With the setting off: chop-box, ellipse, rounded rectangle, and tab anchors for groups.
 
 ## 4. Interaction
 
