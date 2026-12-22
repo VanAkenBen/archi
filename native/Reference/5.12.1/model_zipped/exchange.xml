@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd" identifier="id-4ea70282">
+  <name>Zip Test</name>
+  <views>
+    <diagrams>
+      <view identifier="id-9e7f2e0dbf484497b1e0f3937033e5cb" xsi:type="Diagram">
+        <name>View1</name>
+        <node identifier="id-ee48132c98aa4c48857cf758872f32f7" xsi:type="Label" x="48" y="48" w="268" h="268">
+          <style>
+            <fillColor r="255" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-afc062590d784274a7e9c808d2d246da" xsi:type="Label" x="408" y="48" w="268" h="268">
+          <style>
+            <fillColor r="255" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+      </view>
+      <view identifier="id-483ab3628404455d90f3ddf5d46a9ece" xsi:type="Diagram">
+        <name>View2</name>
+        <node identifier="id-9fca5f42c67a4e8b84431b6088fc2461" xsi:type="Label" x="240" y="96" w="140" h="140">
+          <style>
+            <fillColor r="255" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+      </view>
+    </diagrams>
+  </views>
+</model>

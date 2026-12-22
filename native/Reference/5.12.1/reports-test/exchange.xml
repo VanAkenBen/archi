@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd" identifier="id-96c117fa-871c-4021-bc67-dddd8c542a8a">
+  <name>Test Model</name>
+  <elements>
+    <element identifier="id-51da80a4-b701-4bee-ab54-62ca3a96daf6" xsi:type="BusinessActor">
+      <name>Business Actor</name>
+    </element>
+    <element identifier="id-128d4866-2796-4752-b7dc-63755b21f3a4" xsi:type="BusinessInterface">
+      <name>Business Interface</name>
+    </element>
+    <element identifier="b5450e61-cc1c-4d12-8a31-5cc9e6a72185" xsi:type="Location">
+      <name>Location</name>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="id-38436f23-2e95-4e2c-b8a9-c4dfac76e767" source="id-51da80a4-b701-4bee-ab54-62ca3a96daf6" target="id-128d4866-2796-4752-b7dc-63755b21f3a4" xsi:type="Composition" />
+  </relationships>
+  <views>
+    <diagrams>
+      <view identifier="e5193720-d635-4899-9ea3-d367991ccdc4" xsi:type="Diagram">
+        <name>Default View</name>
+        <node identifier="id-8e99b081-cbc6-4b95-b684-f2058336a972" x="120" y="144" w="400" h="140" xsi:type="Container">
+          <label>Group</label>
+          <style>
+            <fillColor r="210" g="215" b="215" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+          <node identifier="id-672409bf-bb4c-488e-9fbc-fb7f0efcce0f" elementRef="b5450e61-cc1c-4d12-8a31-5cc9e6a72185" xsi:type="Element" x="168" y="192" w="120" h="55">
+            <style>
+              <fillColor r="237" g="207" b="226" a="100" />
+              <lineColor r="92" g="92" b="92" a="100" />
+              <font name="Lucida Grande" size="12">
+                <color r="0" g="0" b="0" />
+              </font>
+            </style>
+          </node>
+        </node>
+        <node identifier="id-136eaa78-737e-4696-8fb6-cf1827c649da" elementRef="id-51da80a4-b701-4bee-ab54-62ca3a96daf6" xsi:type="Element" x="625" y="72" w="120" h="55">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-49229df7-4230-465e-9360-8ffe841c7111" elementRef="id-128d4866-2796-4752-b7dc-63755b21f3a4" xsi:type="Element" x="625" y="180" w="120" h="55">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-2fc9b166-a82c-4bbb-b2ae-84c0692664e5" xsi:type="Label" x="600" y="300" w="185" h="80">
+          <label>Note</label>
+          <style>
+            <fillColor r="255" g="255" b="255" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <connection identifier="ee5c4750-3eef-4960-91a1-9a464dffa6ee" relationshipRef="id-38436f23-2e95-4e2c-b8a9-c4dfac76e767" xsi:type="Relationship" source="id-136eaa78-737e-4696-8fb6-cf1827c649da" target="id-49229df7-4230-465e-9360-8ffe841c7111">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+      </view>
+    </diagrams>
+  </views>
+</model>

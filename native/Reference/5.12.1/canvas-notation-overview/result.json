@@ -1,0 +1,10 @@
+{
+  "loaded": true,
+  "message": null,
+  "elements": 0,
+  "relationships": 0,
+  "views": 1,
+  "exportErrors": [
+    "org.xml.sax.SAXParseException; lineNumber: 5; columnNumber: 17; cvc-complex-type.2.4.b: The content of element 'diagrams' is not complete. One of '{\"http://www.opengroup.org/xsd/archimate/3.0/\":view}' is expected."
+  ]
+}

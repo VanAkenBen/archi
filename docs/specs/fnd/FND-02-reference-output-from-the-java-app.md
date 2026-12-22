@@ -33,7 +33,7 @@ None in code. Folders:
   - `result.json`: whether the Java app loaded the model, its message if not, and the counts of elements, relationships and views.
 - `native/Reference/5.12.1/README.md`: the Java app's version, the macOS version, the default diagram font, whether font scaling was on, and the scale of the pictures.
 
-The large model keeps the pictures of two views only, so the folder stays under about 25 MB.
+The large model keeps the pictures of two views only, so the folder stays under about 25 MB. The 21 old Archisurance versions keep the bounds of every view but no pictures (owner, 2026-12-22).
 
 ## 4. Java reference
 
@@ -65,7 +65,7 @@ None.
 
 ## 9. Tests
 
-- `scripts/reference.sh --check` passes: every corpus model has its files, and every view has a picture and bounds (two views for the large model).
+- `scripts/reference.sh --check` passes: every corpus model has its files, and every view has a picture and bounds (two views for the large model). The 21 old Archisurance versions have bounds for every view and no pictures (owner, 2026-12-22).
 - For every model the Java app loads, `resaved.archimate` is byte for byte the same as `saved.archimate`. This proves the Java app's save is stable, which FMT-02's byte-exact writer depends on. A model for which it is not gets listed in the reference README, with the difference.
 - Running the script twice changes no file (click-through step 4).
 

@@ -1,0 +1,9 @@
+[
+  {"id": "7f1e32de", "kind": "element", "x": 1028, "y": 20, "width": 240, "height": 110},
+  {"id": "30005633", "kind": "element", "x": 1220, "y": 656, "width": 240, "height": 110},
+  {"id": "27b50268", "kind": "element", "x": 812, "y": 656, "width": 240, "height": 110},
+  {"id": "a3039807", "kind": "object", "x": 764, "y": 596, "width": 800, "height": 280},
+  {"id": "2f8182cb", "kind": "element", "x": 692, "y": 168, "width": 240, "height": 110},
+  {"id": "44cb6838", "kind": "element", "x": 68, "y": 236, "width": 240, "height": 110},
+  {"id": "b3b3a0b2", "kind": "element", "x": 20, "y": 44, "width": 338, "height": 360}
+]

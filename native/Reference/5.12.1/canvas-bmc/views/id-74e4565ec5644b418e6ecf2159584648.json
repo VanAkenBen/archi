@@ -1,0 +1,12 @@
+[
+  {"id": "id-d34aa30a4ba04404b5b2b34af3efdf85", "kind": "object", "x": 1244, "y": 1538, "width": 1058, "height": 116},
+  {"id": "id-429a8b5673c74ca1a5b2b2b9c7953d1d", "kind": "object", "x": 1158, "y": 1172, "width": 1144, "height": 362},
+  {"id": "id-7cacf3d40a194286acf6235c6459c999", "kind": "object", "x": 20, "y": 1172, "width": 1140, "height": 362},
+  {"id": "id-cd25194f76e44e358b6bcb0f47b3414b", "kind": "object", "x": 1844, "y": 20, "width": 458, "height": 1154},
+  {"id": "id-41c9425c6584486ba882ad245c309489", "kind": "object", "x": 1388, "y": 596, "width": 458, "height": 578},
+  {"id": "id-d2636daacb1445839ca56fd8aac0eb2c", "kind": "object", "x": 1388, "y": 20, "width": 458, "height": 578},
+  {"id": "id-495d2ad24f9246eca0d8b1484f0db8ed", "kind": "object", "x": 932, "y": 20, "width": 458, "height": 1154},
+  {"id": "id-9a93d06f919e46e99cfe4bc0dc4fd137", "kind": "object", "x": 476, "y": 596, "width": 458, "height": 578},
+  {"id": "id-88bc182a09bd47558a516252623884cf", "kind": "object", "x": 476, "y": 20, "width": 458, "height": 578},
+  {"id": "id-0b9bf92218b24f4fb191ee14806c351d", "kind": "object", "x": 20, "y": 20, "width": 458, "height": 1154}
+]

@@ -1,0 +1,21 @@
+[
+  {"id": "998", "kind": "element", "x": 680, "y": 486, "width": 200, "height": 120},
+  {"id": "1053", "kind": "element", "x": 280, "y": 826, "width": 160, "height": 100},
+  {"id": "1059", "kind": "element", "x": 480, "y": 826, "width": 160, "height": 100},
+  {"id": "992", "kind": "element", "x": 260, "y": 766, "width": 440, "height": 180},
+  {"id": "1065", "kind": "element", "x": 380, "y": 246, "width": 200, "height": 120},
+  {"id": "1016", "kind": "element", "x": 80, "y": 526, "width": 180, "height": 80},
+  {"id": "1022", "kind": "element", "x": 80, "y": 426, "width": 180, "height": 80},
+  {"id": "1010", "kind": "element", "x": 76, "y": 626, "width": 186, "height": 76},
+  {"id": "986", "kind": "element", "x": 60, "y": 346, "width": 240, "height": 400},
+  {"id": "1089", "kind": "element", "x": 400, "y": 506, "width": 160, "height": 80},
+  {"id": "3906", "kind": "object", "x": 20, "y": 160, "width": 900, "height": 840},
+  {"id": "1101", "kind": "element", "x": 1420, "y": 506, "width": 160, "height": 80},
+  {"id": "1004", "kind": "element", "x": 1180, "y": 486, "width": 180, "height": 120},
+  {"id": "1071", "kind": "element", "x": 1692, "y": 496, "width": 160, "height": 100},
+  {"id": "3924", "kind": "object", "x": 1140, "y": 400, "width": 740, "height": 260},
+  {"id": "1095", "kind": "element", "x": 936, "y": 508, "width": 160, "height": 80},
+  {"id": "1128", "kind": "element", "x": 60, "y": 20, "width": 240, "height": 80},
+  {"id": "1116", "kind": "element", "x": 660, "y": 20, "width": 240, "height": 80},
+  {"id": "1110", "kind": "element", "x": 360, "y": 20, "width": 240, "height": 80}
+]
