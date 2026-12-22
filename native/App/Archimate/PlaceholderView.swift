@@ -10,7 +10,6 @@ struct PlaceholderView: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("appName")
             Text(.version(AppVersion.current))
-                .foregroundStyle(.secondary)
                 .accessibilityIdentifier("appVersion")
         }
         .padding()
