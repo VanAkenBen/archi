@@ -110,6 +110,7 @@ Spec files go in `docs/specs/<prefix in lower case>/<ID>-<short-name>.md` and fo
 
 - Files come before pictures and pictures before editing, so each layer is checked against the Java app before the next builds on it.
 - FND-03 and FND-04 come first because their answers shape RND-02 and CNV-01. Since D-12 the system lays out text, which makes RND-02 small; CNV-01 is still the spec most likely to be wrong.
+- FND-04 leaves one point for RND-01 and CNV-01 (D-15): zooming a view of 2,000 boxes at 25% draws some 900 labelled boxes again for every frame, and the slowest of those frames take longer than 16 ms. The benchmark records it as a known issue until one of the two specs solves it.
 - RND-04 builds the figures that several layers share, so RND-05 to RND-07 come after it. Those three, RND-08, RND-09 and RND-12 do not depend on each other and can be built in parallel sessions. So can most of M3 after EDT-01 and most of M5.
 - MDL-06 is in M1 although sketch and canvas views are edited only in M5: without those classes a file that holds one cannot be saved.
 - CLI-02 comes last because it only exposes what the other M5 specs build.

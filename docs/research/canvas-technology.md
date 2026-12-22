@@ -154,12 +154,17 @@ One point to carry into RND-01 and CNV-01 whatever is chosen: a whole picture of
 After D-15 the `CanvasSpike` scheme, its app and its UI tests, and candidates B and C were removed. What stays, in the `ArchimateCanvas` package under `Spike/`, until CNV-01 replaces the candidate with the real canvas and points the benchmark at it:
 
 - the generated view and candidate A: `DrawingCanvasView` in its scroll view;
-- the benchmark, `CanvasBenchmarkTests/drawingView`, with the targets of the spec;
-- the checks of A's four answers, `CanvasCapabilityTests`, which take neither the keyboard nor the mouse.
+- the benchmark, `CanvasBenchmarkTests`;
+- the checks of A's four answers, `CanvasCapabilityTests`. The spec keeps only the benchmark; these stay because nothing else checks the editing, the VoiceOver elements, the marquee and the PDF of the code that stays, and they take five seconds and neither the keyboard nor the mouse.
 
 ```bash
-swift test -c release --package-path native/Packages/ArchimateKit --filter CanvasBenchmarkTests/drawingView
+swift test -c release --package-path native/Packages/ArchimateKit --filter CanvasBenchmarkTests
 swift test --package-path native/Packages/ArchimateKit --filter CanvasCapabilityTests
 ```
 
-*Checked* after the removal, one run of each. The four checks pass. The benchmark, with the processor 0% idle: first draw 58.0 ms, scroll median 3.7 ms, zoom median 6.8 ms, drag median 1.4 ms, and 17.2 ms of processor time for the slowest zoom frames (95%). That is the picture of §3: on a Mac this busy the zoom check of the benchmark fails, and nothing else does.
+**How the benchmark behaves now.** It checks its targets in a release build only; a debug build, which a plain `swift test` makes, skips it and says why. It fails when the first draw takes over 200 ms of processor time, when 95 of 100 frames of scroll or drag take over 16 ms, or when the median frame of zoom does. The slowest frames of zoom (95 of 100 under 16 ms) are at the edge of the target and pass or fail with the load of the Mac (§3), so the test records them as a known issue that may or may not occur and does not fail on them. The owner asked for that check to be relaxed; the point itself goes to RND-01 and CNV-01 (D-15).
+
+*Checked* after the removal:
+
+- A plain `swift test --package-path native/Packages/ArchimateKit` passes: the benchmark is skipped, the four checks and the other tests of the package pass.
+- The benchmark in a release build, three runs in a row with the processor 0% idle: all three pass, each with the known issue recorded. First draw 34.6–44.4 ms of processor time; scroll, 95%: 6.4–6.8 ms; drag, 95%: 2.0–2.2 ms; zoom, median: 4.7–6.5 ms; zoom, 95%: 17.5–19.5 ms.
