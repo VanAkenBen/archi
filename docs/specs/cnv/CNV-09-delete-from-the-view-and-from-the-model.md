@@ -1,6 +1,6 @@
 # CNV-09 Delete from the view and from the model
 
-Milestone: M4 · Depends on: CNV-05, TRE-01 · Introduces: The delete variants
+Milestone: M4 · Depends on: CNV-05, CNV-19, TRE-01 · Introduces: The delete variants
 
 ## 1. Goal
 
@@ -68,10 +68,10 @@ Different on purpose:
 
 **Skills:** load `swiftui-pro` and `apple-hig` before building or reviewing this UI, `ios-accessibility` for the alert and the keyboard path, and `ios-localization` for the strings (CLAUDE.md).
 
-- Pointer: the context menu on the selection, or the Edit menu.
-- Keyboard: ⌫ or ⌦ for Delete from View and ⇧⌫ for Delete from Model, on a selection made with the pointer or with Tab (CNV-01). In the alert, Return is not the default for Delete: Cancel is, as for any destructive choice; Delete is marked destructive.
+- Pointer: the context menu (CNV-19) on the selection, or the Edit menu.
+- Keyboard: ⌫ or ⌦ for Delete from View and ⇧⌫ for Delete from Model, on a selection made with the pointer or with Tab (CNV-19). In the alert, Return is not the default for Delete: Cancel is, as for any destructive choice; Delete is marked destructive.
 - After a delete nothing is selected and the inspector shows the view.
-- The commands are dimmed when they do not apply. While a name is edited in place, ⌫ goes to the text field (CNV-03).
+- The commands are dimmed when they do not apply. While a name is edited in place, ⌫ goes to the text field (CNV-20).
 
 ## 6. Automation
 

@@ -13,7 +13,7 @@ The model can hold the two other kinds of view the Java app has: the sketch view
 
 ## 3. Data model
 
-In the `ArchimateModel` target, on the base classes of MDL-02. Properties are those of MDL-05.
+In the `ArchimateModel` target, on the base classes of MDL-02 and MDL-08. Properties are those of MDL-05.
 
 - `SketchModel`, a `DiagramModel`: `background` (1).
 - `SketchModelSticky`, a `DiagramModelObject`: `content` (""), `textPosition` (0), `imagePath`, `imagePosition` (2), `properties`, `children`.
@@ -37,8 +37,8 @@ Each class also gives its name in a file and the namespace it belongs to: the sk
 What must match:
 
 - **Sketch background:** none 0, brown paper 1, cork 2. The default is 1.
-- **Defaults** as in section 3. Text alignment is centre (2) in the model for all of them, as for every diagram object (MDL-02). The sticky a file holds usually says `textAlignment="1"`, because the code that creates one sets it.
-- **Names.** These objects have a name of their own. Nothing redirects it, unlike the ArchiMate object of MDL-02.
+- **Defaults** as in section 3. Text alignment is centre (2) in the model for all of them, as for every diagram object (MDL-08). The sticky a file holds usually says `textAlignment="1"`, because the code that creates one sets it.
+- **Names.** These objects have a name of their own. Nothing redirects it, unlike the ArchiMate object of MDL-08.
 - **Containers.** A sketch sticky and a canvas block hold children. A canvas sticky, a canvas image and an actor do not.
 - **Any view holds any diagram object.** The Java model does not stop a view reference on a canvas or a group on a sketch, and files contain such mixes: `Archisurance-exchange` has a view reference on a canvas, `testmodel1` a group and a note on a sketch. The children of every view and every container are a list of `DiagramModelObject`.
 - **Connections.** A sketch uses the plain `DiagramModelConnection`. A canvas uses `CanvasModelConnection`, which only adds `isLocked`.
@@ -53,7 +53,7 @@ Different on purpose:
 
 ## 5. UI on macOS
 
-None. SKT-01 and CAN-01 add the editing, RND-08 the drawing.
+None. SKT-01 and CAN-01 add the editing, RND-08 the drawing, and APP-01 a sketch's background on screen.
 
 ## 6. Automation
 

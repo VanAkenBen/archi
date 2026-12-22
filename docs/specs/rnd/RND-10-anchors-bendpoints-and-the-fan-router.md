@@ -24,7 +24,7 @@ In `ArchimateRendering`. All coordinates are integers in view coordinates: a nes
 - `RelativeBendpoint`: the two stored offsets and a weight; gives its location for the two reference points.
 - `BendpointRouter` and `FanRouter`: the two steps that turn a view's connections into routes.
 - `ConnectionRoute`: a connection and its list of points.
-- A function that returns the three bendpoints of a new self-connection, for CNV-05.
+- A function that returns the three bendpoints of a new self-connection, for CNV-05 and CNV-21.
 
 ## 4. Java reference
 
@@ -61,7 +61,11 @@ Archi's classes, under `com.archimatetool.editor/src/com/archimatetool/editor/`:
 
 1. `box` is the owner's bounds, `remote` the bounds of the figure at the other end. `right` is `x + width`, `bottom` is `y + height`.
 2. If the reference lies in the 5 by 5 square at the centre of `remote` (`remote` shrunk by `(width - 5) / 2` and `(height - 5) / 2`), it is the other figure's centre and not a bendpoint. It is then replaced: `x = (max(remote.x, box.x) + min(remote.right, box.right)) / 2`, and the same for `y`. Two boxes that overlap on one axis are so joined by a straight horizontal or vertical line.
-3. `corner` is the arc of a shape drawn as a rounded rectangle (20 by 20 in `RoundedRectangleFigureDelegate`; the service shape has its own `getArc()`), the whole size for a Value drawn as an ellipse (figure type 1), and 0 by 0 otherwise.
+3. `corner` depends on the element's type and its figure type (`getCornerDimension`):
+   - 20 by 20, the arc of `RoundedRectangleFigureDelegate`, for figure type 0 of every process, function, interaction, service and event, and of the capability, course of action, value stream and work package;
+   - `min(height, width * 8 / 10)` by `height` for figure type 1 of a service (`ServiceFigureDelegate.getArc`);
+   - the whole size for figure type 1 of a value, which is drawn as an ellipse;
+   - 0 by 0 for everything else: every other type, the other figure type of the types above, and every object that is not an ArchiMate element.
 4. The reference is placed on the x axis: left of the box, in the left corner (`< box.x + corner.width / 2`), middle, right corner, or right of the box. On the y axis likewise: above, top corner, centre, bottom corner, below.
 5. Middle and above gives `(reference.x, box.y)`; middle and below `(reference.x, box.bottom)`; left and centre `(box.x, reference.y)`; right and centre `(box.right, reference.y)`.
 6. Outside at a corner (left and above, and the three like it) gives the point at 45 degrees on the corner arc: `box.x + corner.width / 2 - (int)(cos(π/4) * corner.width / 2.0)`, and so on. With no corner that is the box's corner.
@@ -113,7 +117,7 @@ None.
 ## 9. Tests
 
 - L1 Unit. The Java tests have none for anchors, bendpoints or routers. New tests with values worked out by hand from the formulas above: every placement of the orthogonal anchor, with and without a corner; the replaced reference; the ellipse anchor on and off the axes; bendpoint weights for one, two and three bendpoints and the rounding; the midpoint for two, three and four points; the fan for `k` from 1 to 5 in each of the four directions; the self-connection sizes for -1, a small and a large box. One case is confirmed by a Java test: on `testmodel1`, view `09cc5e51`, the bendpoint (516, 285 / 516, 177) between boxes at (12, 24, 120, 55) and (12, 132, 120, 55) lies at (588, 336), which is what the extent in `testGetDiagramExtents_WithConnections` (`tests/com.archimatetool.editor.tests/src/com/archimatetool/editor/diagram/util/DiagramImageFactoryTests.java`) follows from.
-- L2 Parity, the line probe. For every connection in a view, walk our route in the Java picture (2 pixels per unit) and count the sample points that have a pixel of the connection's line colour within 1 unit across the line and 3 units along it (for dashes). Samples within 14 units of a bendpoint are skipped (rounded bends). At least 95 % of a connection's samples must hit; the test lists the connections that fall short. A connection between an object and an object directly nested in it is left out: the Java app does not draw it (RND-15). Run on all 17 views of `Archisurance`, `testmodel1`, `testCopySnapshot`, `testDeleteHandler`, `testFindReplace`, `modelimporter-test`, `reports-test`, the two pictured views of `large` and `routes`. The same test writes the pictures of section 2.
+- L2 Parity, the line probe. For every connection in a view, walk our route in the Java picture (2 pixels per unit) and count the sample points that have a pixel of the connection's line colour within 1 unit across the line and 3 units along it (for dashes). Samples within 14 units of a bendpoint are skipped (rounded bends). At least 95 % of a connection's samples must hit; the test lists the connections that fall short. A connection between an object and an object directly nested in it is left out: the Java app does not draw it (RND-15). Run on all 17 views of `Archisurance`, `testmodel1`, `testCopySnapshot`, `testDeleteHandler`, `testFindReplace`, `modelimporter-test`, `reports-test`, the two pictured views of `large`, `connections` (RND-09's model, which has no text) and `routes`. The same test writes the pictures of section 2.
 - L4 Performance: routing the 20 views of `large` (3,000 connections) takes under 100 ms on this Mac.
 
 The builder's first step is to read the Draw2D classes named above and to confirm the order of routing on `large` View 02 and `routes`.

@@ -40,7 +40,7 @@ What must match. The check walks the model and every object in it. "Not in a mod
 - **The folder of a concept or a view.** It must be the default folder for it (MDL-01, MDL-02) or a folder below that one: "Object is in wrong folder type: 'name' (id) is in folder 'folder'". An object whose parent is not a folder is not checked here.
 - **The contents of a folder.** Its elements list may hold concepts and views only: "Folder contains wrong child object (Folder: id Object: id)".
 - **Specializations of a concept.** More than one profile: "Concept has more than one Specialization Profile: id". A profile that is not in this model: "Profile reference is orphaned: id". A profile whose concept type is not the concept's type: "Profile has wrong concept type: id".
-- **The count.** For every concept that an ArchiMate object or connection found on the walk points to: the number found must equal the number in the concept's own list of components that show it (MDL-02). If not: "Wrong number of diagram component instances (id)".
+- **The count.** For every concept that an ArchiMate object or connection found on the walk points to: the number found must equal the number in the concept's own list of components that show it (MDL-08). If not: "Wrong number of diagram component instances (id)".
 - **Where.** The "in …" part is the view's name in single quotes and the component's id in brackets, or "(unknown)" for a component that is on no view.
 - **The summary** for the user is the messages sorted as text, one per line.
 

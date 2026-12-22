@@ -1,6 +1,6 @@
 # CLI-01 Command line: load, save, new
 
-Milestone: M1 · Depends on: FMT-03, FMT-04, MDL-07 · Introduces: Command-line tool; `--loadModel`, `--saveModel`, `--createEmptyModel`
+Milestone: M1 · Depends on: FMT-03, FMT-04, FMT-05, MDL-07 · Introduces: Command-line tool; `--loadModel`, `--saveModel`, `--createEmptyModel`
 
 ## 1. Goal
 
@@ -38,7 +38,7 @@ What must match:
 - **Options.** `--loadModel <file>`, `--saveModel <file>`, `--createEmptyModel`, `-a` or `--abortOnException`, `-h` or `--help`.
 - **Order.** The steps run in a fixed order, whatever their order on the command line: create, load, save. There is one current model. With both `--createEmptyModel` and `--loadModel`, the loaded model replaces the new one.
 - **Create.** A model with a new id, no name and the nine default folders (MDL-01). Prints `[Core] Created empty model`.
-- **Load.** The file is read as FMT-01, FMT-03 and FMT-04 say: plain or archive, with the renames and repairs, the default folders and the images. Nothing is asked: a later version and unknown content load silently. Prints `[Core] Loaded model: '<name>'`. A file that is not there fails with "Could not load model: <file>"; a file that is refused fails with "Cannot open '<file>'. This model is incompatible." or "… unsupported." and the cause.
+- **Load.** The file is read as FMT-01, FMT-03, FMT-04 and FMT-05 say: plain or archive, with the renames and repairs, the default folders and the images. Nothing is asked: a later version and unknown content load silently. Prints `[Core] Loaded model: '<name>'`. A file that is not there fails with "Could not load model: <file>"; a file that is refused fails with "Cannot open '<file>'. This model is incompatible." or "… unsupported." and the cause.
 - **Save.** Without a current model it fails with "Model not set". Otherwise the version becomes `5.0.0` and the file is written as FMT-03 says: an archive when the model has images, else plain XML. Prints `[Core] Saved model to '<file>'`.
 - **The folder layout.** When the folder of the file to save holds a `.git` folder, the tool writes plain XML and keeps the images in `images` beside it; when it loads a plain file with an `images` folder beside it, it loads the images the model uses (FMT-03). The tool is not sandboxed (D-11 is about the app), so it can.
 - **Failure.** A failing step prints its error and the run goes on with the next step; the status at the end is 0. With `--abortOnException` the run stops at the first failing step with a status that is not 0. The reference script (FND-02) always passes this option.
@@ -52,7 +52,7 @@ Different on purpose:
 - Assumed: an option the tool does not know is an error. The Java command line drops unknown arguments silently, because Eclipse passes its own.
 - Assumed: `-p` and `--pause`, which keep a Windows console open, are not built.
 - Assumed: `--createEmptyModel` takes no value here. In the Java app it can take an `.architemplate` file to start from; that comes with TPL-01, which introduces the template format.
-- The options of the other Java providers (CSV, exchange format, merge, reports) come with CLI-02, and image export with EXP-01.
+- The options of the other Java providers (CSV, exchange format, merge, reports) come with CLI-02, and image export with EXP-02.
 
 ## 5. UI on macOS
 
@@ -71,7 +71,7 @@ None.
 
 ## 7. File compatibility
 
-Reads everything FMT-01, FMT-03 and FMT-04 read; writes version 5.0.0, plain or archive. For every corpus model the Java app loads, the file is the one the Java command line writes, with the one exception of FMT-04: `compatibility_test1` keeps its two unknown elements. The two models the Java app refuses are refused. The tool never changes the file it loads, unless the same path is given to `--saveModel`.
+Reads everything FMT-01, FMT-03, FMT-04 and FMT-05 read; writes version 5.0.0, plain or archive. For every corpus model the Java app loads, the file is the one the Java command line writes, with the one exception of FMT-05: `compatibility_test1` keeps its two unknown elements. The two models the Java app refuses are refused. The tool never changes the file it loads, unless the same path is given to `--saveModel`.
 
 ## 8. Localization
 
@@ -85,7 +85,7 @@ In `ArchimateCLITests`, which calls the command with arguments.
 - New: the order of the steps does not depend on the order of the options; a failed load without `-a` ends with status 0 and with `-a` does not; `--saveModel` alone fails with "Model not set"; an empty model saved is the root and nine `folder` lines, without `xmlns:xsi`; a save into a folder with `.git` writes plain XML and an `images` folder.
 - L2 Parity, the check of milestone M1. For every model in `native/Reference/corpus/`: run `--abortOnException --loadModel <model> --saveModel <temporary file>` and compare with `native/Reference/5.12.1/<model>/`:
   - Every model but the three below: byte for byte `saved.archimate`, with the id replacement of FMT-02 and, for the four archives, the comparison of FMT-03.
-  - `compatibility_test1`: as FMT-04 says.
+  - `compatibility_test1`: as FMT-05 says.
   - `compatibility_test2`, `compatibility_test3`: the run fails, no file is written, and the error has the cause that `result.json` gives.
   - Saving each saved file once more changes nothing, as `resaved.archimate` shows for the Java app.
 

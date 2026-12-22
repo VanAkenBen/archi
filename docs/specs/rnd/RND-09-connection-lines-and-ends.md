@@ -93,7 +93,7 @@ Line jumps (`addSegment`), for every stretch left after the bends:
 
 Different on purpose: nothing in the geometry.
 
-- Not built here: the label and the cut in the line around it (RND-13), the influence's strength in the label (RND-13), the ghosted look (RND-15), the blue, wider line of a selected connection (CNV-01).
+- Not built here: the label and the cut in the line around it (RND-13), the influence's strength in the label (RND-13), the ghosted look (RND-15), the blue, wider line of a selected connection (CNV-01). Changing the line and arrowheads of a plain connection, or a junction's hidden ends, is CNV-11.
 - The small icons in the same Java classes (`getIconDelegate`) are for the legend. Assumed: not built here.
 - Not ported: the dash scale for Windows, and the grown bounds that Draw2D needs to repaint a hop.
 

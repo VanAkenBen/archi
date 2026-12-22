@@ -21,7 +21,7 @@ Use copies of three corpus models from `native/Reference/corpus/`.
 
 ## 3. Data model
 
-No new type and no new field: the fields exist since MDL-01, MDL-02 and MDL-05, and the commands are EDT-01's `SetValueCommand` and `CompoundCommand`.
+No new type and no new field: the fields exist since MDL-01 and MDL-02, and the commands are EDT-01's `SetValueCommand` and `CompoundCommand`.
 
 One setting, `markdownMode` (0 edit, 1 preview; default 0), with the Java app's name.
 
@@ -69,7 +69,7 @@ One setting, `markdownMode` (0 edit, 1 preview; default 0), with the Java app's 
 **Different on purpose**
 
 - The Java app's Properties view has tabs down its side; this is APP-02's inspector with standard controls (D-12).
-- *Assumed:* the sections of the Main tab that belong to objects in a view (a note's text, a group, a plain connection, sketch objects, an image, Locked, the legend) and the view's Viewpoint are not here. They come with the canvas specs that make those objects selectable and editable (CNV-13, CNV-14).
+- *Assumed:* the sections of the Main tab that belong to objects in a view (a note's text, a group, a plain connection, sketch objects, an image, Locked, the legend) and the view's Viewpoint are not here. They come with the specs that make those objects selectable and editable (CNV-11, CNV-13, CNV-14, SKT-01).
 - The preview's menu Reload, Back and Forward belongs to the Java app's embedded browser and is not ported.
 
 ## 5. UI on macOS

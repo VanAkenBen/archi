@@ -1,6 +1,6 @@
 # CNV-12 Figure variant, custom image, label expression
 
-Milestone: M4 · Depends on: CNV-11, INS-03 · Introduces: figure chooser; image on an object; label expression editor
+Milestone: M4 · Depends on: CNV-11, INS-05 · Introduces: figure chooser; image on an object; label expression editor
 
 ## 1. Goal
 
@@ -11,7 +11,7 @@ Three more things a modeller sets on a selected object, each in the inspector pa
 1. Open a copy of `native/Reference/corpus/Archisurance.archimate` and its view "Application Structure View". Select one application component and show the inspector's Figure pane.
 2. Two pictures show the two figures of that type, drawn as on the canvas; one is marked as chosen. Click the other, or move to it with the arrow keys and press Space. The object on the canvas changes figure. Undo brings the first back.
 3. Select two elements of different types: the Figure pane shows no pictures. Select two of the same type: one click changes both.
-4. Show the Image pane. Set Image to Custom, choose Set Image…, and in the Image Manager (INS-03) choose Open from File… and a PNG on the Desktop. The picture appears top right in the object and in the pane's preview.
+4. Show the Image pane. Set Image to Custom, choose Set Image…, and in the Image Manager (INS-05) choose Open from File… and a PNG on the Desktop. The picture appears top right in the object and in the pane's preview.
 5. Set Position to Fill, then to Bottom Left. Set Show Icon to Always, then Never: the ArchiMate icon shows and hides.
 6. Drag another image file from Finder onto the preview: it replaces the picture. Choose Remove Image: the picture is gone and the icon is back.
 7. Show the Label pane and type `${name}\n(${type})`. Click outside the field. The label shows the name and, below it, the type in brackets. Rename the element in the tree: the label follows.
@@ -20,7 +20,7 @@ Three more things a modeller sets on a selected object, each in the inspector pa
 
 ## 3. Data model
 
-No new model field. Used from MDL-02 and MDL-05: the attributes `type`, `imagePath` and `imagePosition`, the features `iconVisible`, `imageSource` and `labelExpression`. Used from FMT-03: the image store.
+No new model field. Used from MDL-08 and MDL-05: the attributes `type`, `imagePath` and `imagePosition`, the features `iconVisible`, `imageSource` and `labelExpression`. Used from FMT-03: the image store.
 
 New in the app:
 
@@ -32,7 +32,7 @@ New in the app:
 Classes, under `com.archimatetool.editor/src/com/archimatetool/editor/`:
 
 - `propertysections/DiagramFigureTypeSection.java` (Figure tab), with `ui/FigureImagePreviewFactory.java` for the two pictures.
-- `propertysections/IconSection.java`, `propertysections/ImageChooserSection.java`, `propertysections/IconVisibleSection.java`, `propertysections/ImageSourceSection.java` (Image tab, in that order), `propertysections/ImageManagerDialog.java` (INS-03), `diagram/figures/IconicDelegate.java` (how the image is placed, RND-03).
+- `propertysections/IconSection.java`, `propertysections/ImageChooserSection.java`, `propertysections/IconVisibleSection.java`, `propertysections/ImageSourceSection.java` (Image tab, in that order), `propertysections/ImageManagerDialog.java` (INS-05), `diagram/figures/IconicDelegate.java` (how the image is placed, RND-16).
 - `propertysections/LabelRendererSection.java` (Label tab), `propertysections/PropertySectionTextControl.java`, `ui/textrender/TextRenderer.java` (which objects take an expression; the language is RND-12).
 - `model/impl/ArchiveManager.java` (`addImageFromFile`, `createArchiveImagePathname`): FMT-03.
 - `diagram/AbstractDiagramEditor.java` (`refreshFiguresWithLabelFeature`).
@@ -65,7 +65,7 @@ Behaviour that must match:
 Different on purpose:
 
 - The Java app draws the two figures as bitmaps of 120 by 55 with a blue rounded frame around the chosen one. Here they are drawn by the figure code of RND-04 to RND-07 at the size the pane gives, and the choice is shown the way a standard Mac picker shows it (D-2, D-12).
-- The Java app's Image Manager offers the images of every open model. One window holds one model (D-7); what the Image Manager offers is INS-03's.
+- The Java app's Image Manager offers the images of every open model. One window holds one model (D-7); what the Image Manager offers is INS-05's.
 - An image file is chosen through the system's open panel or dropped on the preview, so the sandbox grants access to it (D-11).
 - The label is laid out by the system (D-12), so a label made by an expression can break at other places than in the Java app.
 
@@ -74,9 +74,9 @@ Different on purpose:
 **Skills:** load `swiftui-pro` and `apple-hig` before building or reviewing this UI, `ios-accessibility` for the figure chooser and the image preview, and `ios-localization` for the strings.
 
 - **Figure pane.** `FigureChooser`: two pictures side by side that act as one picker with two options. Assumed: a SwiftUI `Picker` with picture labels if that draws well, else two toggle-style buttons in a group that behaves as a radio group for VoiceOver. Each option has a spoken name: the type's name and "figure 1" or "figure 2".
-- **Image pane.** A preview (the image scaled to fit, or empty), an Image Source pop-up (ArchiMate objects only), a button with a menu Set Image… and Remove Image, a Position pop-up with the ten positions, and a Show Icon pop-up with its three choices. The preview accepts a dropped image file. Set Image… opens the Image Manager of INS-03; its Open from File… uses the system's open panel.
+- **Image pane.** A preview (the image scaled to fit, or empty), an Image Source pop-up (ArchiMate objects only), a button with a menu Set Image… and Remove Image, a Position pop-up with the ten positions, and a Show Icon pop-up with its three choices. The preview accepts a dropped image file. Set Image… opens the Image Manager of INS-05; its Open from File… uses the system's open panel.
 - **Label pane.** A multi-line text field "Label Expression" with the placeholder "Add an expression here". No completion or syntax colouring: the Java app has none.
-- **Pointer path:** select on the canvas, use the pane. **Keyboard path:** select on the canvas (CNV-01), move the focus to the inspector, Tab to the control; arrow keys and Space choose a figure; the menus open with Space; the expression is applied when the focus leaves its field (⌃Tab leaves a multi-line field).
+- **Pointer path:** select on the canvas, use the pane. **Keyboard path:** select on the canvas (CNV-19), move the focus to the inspector, Tab to the control; arrow keys and Space choose a figure; the menus open with Space; the expression is applied when the focus leaves its field (⌃Tab leaves a multi-line field).
 - VoiceOver reads the preview as an image with the file's path, or "No image".
 - Errors (a file that is no image) are a standard alert on the window.
 

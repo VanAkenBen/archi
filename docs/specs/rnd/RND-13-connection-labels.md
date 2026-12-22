@@ -24,7 +24,7 @@ In `ArchimateRendering`:
 
 - `ConnectionLabel`: the text, font, colour and alignment of a connection's label and its rectangle. No label when the text is empty.
 - `ConnectionLocator` and `ConnectionEndpointLocator`: the two rules that place a rectangle of a given size on a route.
-- `ConnectionLabelStyle`: transparent, opaque or clipped. One setting for the whole renderer, default clipped. *Assumed:* RND-09 has a settings value for rounded bends and line jumps; this setting joins it.
+- `ConnectionLabelStyle`: transparent, opaque or clipped. One switch for the whole renderer, default clipped. It goes in with every drawing, next to the two switches of RND-09 (rounded bends, line jumps).
 
 Read from the model, nothing added: `textPosition` (0 source, 1 middle, 2 target; default 1), the features `nameVisible` (default true) and `textRelativePosition` (default 2), `textAlignment`, `font`, `fontColor`.
 
@@ -76,7 +76,7 @@ The label is drawn after its own line. Connections are drawn in the order of RND
 
 ## 5. UI on macOS
 
-None: no screen. The label position and the label setting are edited in CNV-11.
+None: no screen. Whether a connection shows its label, and where, is edited in CNV-11. Whether the app gets a setting for the background is for APP-04, as for the switches of RND-09.
 
 ## 6. Automation
 

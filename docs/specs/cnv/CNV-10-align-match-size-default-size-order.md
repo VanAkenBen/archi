@@ -1,6 +1,6 @@
 # CNV-10 Align, match size, default size, order
 
-Milestone: M4 · Depends on: CNV-02 · Introduces: position and order actions
+Milestone: M4 · Depends on: CNV-02, CNV-19 · Introduces: position and order actions
 
 ## 1. Goal
 
@@ -70,9 +70,9 @@ Different on purpose:
 **Skills:** load `swiftui-pro` and `apple-hig` before building or reviewing this UI, `ios-accessibility` for the menu items' states, and `ios-localization` for the strings.
 
 - **Menus.** View > Order and View > Position as in section 4, with separators between the groups. Assumed: they stay in the View menu, where the Java app has them (D-12), and are not moved to an Arrange menu as in Pages or Keynote.
-- **Context menu.** The same two submenus are added to the canvas context menu of CNV-01.
-- **Pointer path:** select with click and Shift-click or a marquee (CNV-01), then the menu or the context menu.
-- **Keyboard path:** select with the keyboard (CNV-01), then ⌘/ for Default Size, or the View menu through the menu bar with the keyboard. No other shortcuts: the Java app has none and a Mac has no convention for them.
+- **Context menu.** The same two submenus are added to the canvas context menu of CNV-19.
+- **Pointer path:** select with click and Shift-click (CNV-01) or a marquee (CNV-19), then the menu or the context menu.
+- **Keyboard path:** select with the keyboard (CNV-19), then ⌘/ for Default Size, or the View menu through the menu bar with the keyboard. No other shortcuts: the Java app has none and a Mac has no convention for them.
 - A disabled item says nothing more; no alert is shown when a command has nothing to do.
 - The undo menu names the command: "Undo Align Left", "Undo Bring To Front".
 

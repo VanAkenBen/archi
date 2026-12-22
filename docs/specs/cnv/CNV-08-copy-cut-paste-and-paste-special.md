@@ -1,6 +1,6 @@
 # CNV-08 Copy, cut, paste and Paste Special
 
-Milestone: M4 · Depends on: CNV-05 · Introduces: Copy snapshot; pasteboard; paste between models
+Milestone: M4 · Depends on: CNV-05, CNV-19, TRE-01 · Introduces: Copy snapshot; pasteboard; paste between models
 
 ## 1. Goal
 
@@ -57,7 +57,7 @@ Behaviour that must match:
 
 Different on purpose:
 
-- **The system pasteboard carries only a marker.** As in the Java app, the snapshot lives in the app's memory, so it can be pasted into any window of this app until something else is copied or the app quits. Nothing is offered to other apps; Copy As Image to Clipboard is a separate Java command that is in no row of PLAN.md yet.
+- **The system pasteboard carries only a marker.** As in the Java app, the snapshot lives in the app's memory, so it can be pasted into any window of this app until something else is copied or the app quits. Nothing is offered to other apps; Copy As Image is a separate command (APP-05).
 - **Positions come from the snapshot.** The Java app reads each original's position again at the moment of pasting, so moving the original after copying moves the paste. Here the position at the time of copying is used. **Assumed:** nobody relies on the Java behaviour.
 - **No setting** for "Paste Special behaviour"; it is "Always paste a reference", the Java default. **Assumed.**
 - Locked objects, which Copy skips, exist only on canvas views (CAN-01).
@@ -66,9 +66,9 @@ Different on purpose:
 
 **Skills:** load `swiftui-pro` and `apple-hig` before building or reviewing this UI, `ios-accessibility` for the keyboard path, and `ios-localization` for the strings (CLAUDE.md).
 
-- Pointer: the context menu on the selection or on empty space. Paste from the context menu lands at the point that was right-clicked.
+- Pointer: the context menu (CNV-19) on the selection or on empty space. Paste from the context menu lands at the point that was right-clicked.
 - Keyboard: ⌘X, ⌘C, ⌘V and ⇧⌘V, through the standard Edit menu. A paste without a click lands 10, 10 from the originals.
-- The commands are dimmed when they do not apply. While a name is edited in place they go to the text field (CNV-03).
+- The commands are dimmed when they do not apply. While a name is edited in place they go to the text field (CNV-20).
 
 ## 6. Automation
 

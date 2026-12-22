@@ -57,7 +57,7 @@ Different on purpose:
 - Assumed: the pages are shipped as they are. They describe the Java app: its menus, its Preferences and pictures of its windows. Rewriting them for this app is not part of this spec.
 - Assumed: the help is a window of ours with the system's web view, not an Apple Help Book. The Hints panel needs the web view anyway, and the pages stay plain files.
 - Left out: the help system's full-text search (the Help menu's own search field still finds menu commands), help that opens for the control one is on (the 48 entries of `contexts.xml`), the hint for an entry of the magic connector's menu, and the two cheat sheets (DESIGN.md §3).
-- The Hints panel is a floating panel that shows the front model window's selection, like the Navigator (NAV-01), where the Java app docks a tab.
+- The Hints panel is a floating panel that shows the front model window's selection, like the Navigator (NAV-02), where the Java app docks a tab.
 
 ## 5. UI on macOS
 
@@ -65,7 +65,7 @@ Different on purpose:
 
 - **Help.** The Help menu's standard first item, "Archimate Help" with ⌘?, opens one window for the app: a sidebar with the contents as a standard outline, the page in the system's web view, and Back and Forward in the toolbar. The window's title is the topic's label. Selecting a topic shows its page; following a link in a page selects its topic when it has one.
 - **Hints.** Window > Hints with ⌥⌘7. A utility panel: the title as a headline, under it the web view, and Pin in the toolbar. With no model window open, or no hint, it is empty.
-- Both web views get read access to their bundled folder only. If the web view cannot show local pages without the network client entitlement, stop and ask the owner, as in RPT-01.
+- Both web views get read access to their bundled folder only. If the web view cannot show local pages without the network client entitlement, stop and ask the owner, as in RPT-02.
 - The web content is reachable with VoiceOver and the keyboard as web content always is. The pages' own text size follows the web view's zoom (⌘+ and ⌘−) in both windows.
 
 ## 6. Automation
