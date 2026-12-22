@@ -1,6 +1,6 @@
 # Archimate (working name) — implementation plan
 
-76 specs: 76 First release, 0 Next, 0 Later. 1 built, 3 specified, 72 still to write. Design: [DESIGN.md](DESIGN.md).
+76 specs: 76 First release, 0 Next, 0 Later. 2 built, 2 specified, 72 still to write. Design: [DESIGN.md](DESIGN.md).
 
 Everything in this table is built before any public release (D-5), so every spec has stage First. The milestones M0 to M5 are internal checkpoints; each ends with a test session that runs every test and compares with the Java app's reference output. There are no dates. One spec is at most about 3 to 4 days of work.
 
@@ -11,7 +11,7 @@ Spec files go in `docs/specs/<prefix in lower case>/<ID>-<short-name>.md` and fo
 | # | Spec | Title | Stage | Status | Depends on | Introduces | Milestone |
 |---|---|---|---|---|---|---|---|
 | 1 | FND-01 | Repository, workspace and rules | First | Built | – | A guard against pushing our working files; `CLAUDE.md`; folder `native/` with the Xcode workspace, the packages (Model, ModelIO, Rendering, Canvas, Features), the Mac app target and the command-line target; String Catalog; test targets | M0 |
-| 2 | FND-02 | Reference output from the Java app | First | Specified | FND-01 | Model corpus (the repo's fixtures, old-format models, one large generated model); script that runs the Java app's command line; reference output: canonical saves, CSV, exchange XML, view pictures, element bounds | M0 |
+| 2 | FND-02 | Reference output from the Java app | First | Built | FND-01 | Model corpus (the repo's fixtures, old-format models, one large generated model); script that runs the Java app's command line; reference output: canonical saves, CSV, exchange XML, view pictures, element bounds | M0 |
 | 3 | FND-03 | Spike: wrap text like the Java app | First | Specified | FND-02 | Decision on text layout; parsing of SWT font strings; the Mac font scaling | M0 |
 | 4 | FND-04 | Spike: canvas technology and speed | First | Specified | FND-01 | Decision on the canvas technology; drawing benchmark with 2,000 objects | M0 |
 | 5 | MDL-01 | Model core | First | Planned | FND-01 | Model, Folder and folder types, Element with its 61 types (layer and aspect), ids, defaults, containment | M1 |
