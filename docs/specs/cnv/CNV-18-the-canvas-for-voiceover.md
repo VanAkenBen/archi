@@ -86,7 +86,7 @@ What the vendored skill asks of a custom-drawn AppKit view, and how the canvas m
 - **Reduce Motion.** The canvas scrolls to an element without animation.
 - **Pointer path:** none is needed; VoiceOver's own pointer follows the elements' frames. **Keyboard path:** the keys below move the focus; VoiceOver's commands read, act and open the menu as above.
 
-**Assumed:** the keys of the canvas. This is the one model for all canvas specs; the owner has not chosen. CNV-23 has the same table with the remaining keys and the palette.
+**Decided (D-16):** the keys of the canvas. This is the one model for all canvas specs. CNV-23 has the same table with the remaining keys and the palette.
 
 | Key | What it does on the canvas | Spec |
 |---|---|---|

@@ -58,7 +58,7 @@ Different on purpose:
 
 **Skills:** load `ios-accessibility` first; `apple-hig` for keyboard conventions; `swiftui-pro` for hosting; `ios-localization` for the strings.
 
-**Assumed:** the keys of the canvas, one model for CNV-01 to CNV-22. The owner has not chosen; the spec named in a row builds that row.
+**Decided (D-16):** the keys of the canvas, one model for CNV-01 to CNV-22. The spec named in a row builds that row. Where another canvas spec still marks one of these keys "Assumed", D-16 settles it.
 
 | Key | What it does on the canvas | Spec |
 |---|---|---|
