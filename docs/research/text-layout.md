@@ -9,7 +9,7 @@ D-12 ([README §8](README.md)): inside a diagram, labels use Apple's system font
 ## 2. What follows
 
 1. **The system lays out text.** Core Text breaks a label into lines. Draw2D's wrapping rules are not ported, and RND-02 no longer needs the source of the GEF fork. Core Text is not AppKit, so the Rendering target can use it.
-2. **The default font is the system font.** An object has a font string only when a font was set on it; 14 of the 39 corpus models hold none at all. Every other label gets the system font, where the Java app on a Mac draws Lucida Grande 12. Its size is open (§6).
+2. **The default font is the system font.** An object has a font string only when a font was set on it; 14 of the 39 corpus models hold none at all. Every other label gets the system font, where the Java app on a Mac draws Lucida Grande 12. Its size is the system's standard text size (D-14, §6).
 3. **A font that a file names is used as stored:** its name, its height in points, bold and italic, as `FontString` (`ArchimateModel`) reads them. The height is not scaled: `8.0` is 8 points.
 4. **A font the Mac lacks** is replaced by the system font, at the stored height and style. In the corpus that is Segoe UI, 8 times in `canvas-swot`; Arial is on a Mac. *Checked:* Core Text does not say that a font is missing. Asked for Segoe UI it gives Helvetica, so RND-01 has to compare the name it gets with the name it asked for.
 
@@ -28,9 +28,9 @@ D-12 ([README §8](README.md)): inside a diagram, labels use Apple's system font
 
 ## 3. The Mac font scaling
 
-Not built. On a Mac the Java app has a setting, `fontScaling`, off by default (`PreferenceInitializer`), that draws every diagram font at its height × 96/72, so that a diagram made on Windows looks as large as it does there (`FontFactory.getScaledFontDataString`). The plan had it in FND-03 and RND-01 for one reason: to lay text out like a Java app that has the setting on. D-12 took that reason away, and the reference output was made with the setting off. Nothing in the plan needs it now.
+Not built, and left out of the native app (D-14). On a Mac the Java app has a setting, `fontScaling`, off by default (`PreferenceInitializer`), that draws every diagram font at its height × 96/72, so that a diagram made on Windows looks as large as it does there (`FontFactory.getScaledFontDataString`). The plan had it in FND-03 and RND-01 for one reason: to lay text out like a Java app that has the setting on. D-12 took that reason away, and the reference output was made with the setting off. Nothing in the plan needs it now.
 
-It is still something a user can turn on in the Java app. If the owner wants it in the native app, it is one multiplication in RND-01 and a switch in APP-04 (§6).
+It is still something a user can turn on in the Java app. Asked whether the native app should get the same setting, the owner decided to leave it out (D-14).
 
 ## 4. The reference output
 
@@ -60,8 +60,19 @@ FND-02's reference output was made by the Java app with Lucida Grande 12 and its
 
 No spec is added or dropped, and no dependency changes. RND-02 becomes smaller: it uses Core Text's line breaking where it would have ported Draw2D's. EXP-01 and XCH-04 keep their rows; §4 says what their tests can no longer compare.
 
-## 6. Open
+## 6. Decided on two points this report left open (D-14)
 
-- **The size of the default font,** for RND-01. D-12 names the font, not its size. The Java app's defaults come to 12 pixels: Lucida Grande 12 on a Mac, Segoe UI 9 on Windows, which is 12 pixels at 96 dpi (`FontFactory.getDefaultViewOSFontData`). The standard size of the system font on a Mac is 13 points. *Recommend:* 12, so a label takes about the room that existing diagrams were drawn for.
-- **The font scaling as a setting** (§3). *Recommend:* leave it out until someone misses it.
+- **The size of the default font.** D-12 names the font, not its size. The Java app's defaults come to 12 pixels: Lucida Grande 12 on a Mac, Segoe UI 9 on Windows, which is 12 pixels at 96 dpi (`FontFactory.getDefaultViewOSFontData`). Asked whether the native app takes 12 points as well, the owner: "Can we use Apples default sizes so dynamic type works?" So a label without a font of its own uses the system's standard text style at the size the system gives, not a fixed 12 points, and follows the system's text size setting. Boxes keep their stored sizes, so at a larger text size more labels wrap or overflow; on a Mac the standard size is already 13 points where the Java app draws 12.
+
+  *Checked:* on this Mac the body text style is 13 points.
+
+  ```bash
+  swift -e 'import AppKit; print(NSFont.preferredFont(forTextStyle: .body).pointSize)'
+  ```
+
+  Apple's Human Interface Guidelines give 13 points as the default size on a Mac and say: "macOS doesn't support Dynamic Type." (Typography, in the copy the `apple-hig` skill holds, which is updated for the 27 releases.) The same page lists iOS, iPadOS, tvOS, visionOS and watchOS as the systems where Dynamic Type changes the text size; for this project that is the optional iPad and iPhone app (D-1). *Not checked:* whether the text size setting in System Settings on macOS 27 changes the size that an app like this one gets from a text style. No system setting was changed for this report.
+- **The font scaling** (§3) is left out of the native app.
+
+## 7. Open
+
 - **The Java app's other text settings:** a default view font of the user's own choice (`defaultViewFont`) and the word-wrap style of figures (`archimateFigureWordWrapStyle`). *Not checked* for this report. Whether the native app gets them is for APP-04.
