@@ -1,6 +1,6 @@
 # CNV-07 Drag from the tree onto a view
 
-Milestone: M4 · Depends on: CNV-04, CNV-05, TRE-01 · Introduces: Drop from the tree, with relationships
+Milestone: M4 · Depends on: CNV-04, CNV-05, TRE-03 · Introduces: Drop from the tree, with relationships
 
 ## 1. Goal
 
@@ -23,7 +23,7 @@ Elements, relationships and views dragged from the model tree onto a view appear
 ## 3. Data model
 
 - `DropFromTreeCommand` in `ArchimateModel`: built from the dragged items, the target (the view, an object or a group), the drop point and whether connections to elements are wanted. Undo name: "Add Elements". It is made of `AddDiagramObjectCommand`, `AddDiagramModelReferenceCommand` and `AddDiagramArchimateConnectionCommand`, and the nesting step of CNV-04.
-- The canvas accepts the drag item of TRE-01's tree, which names the dragged model objects by id.
+- The canvas accepts the drag item of the tree (TRE-03), which names the dragged model objects by id.
 - No new field in the model.
 
 ## 4. Java reference

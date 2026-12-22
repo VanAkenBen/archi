@@ -1,6 +1,6 @@
 # RND-12 Label expressions
 
-Milestone: M2 · Depends on: MDL-05 · Introduces: the expression language
+Milestone: M2 · Depends on: MDL-04, MDL-05, MDL-08 · Introduces: the expression language
 
 ## 1. Goal
 
@@ -21,7 +21,7 @@ In `ArchimateRendering`:
 
 - `LabelExpression`: two functions. `render(object, default)` returns the default when the object has no expression. `render(object, expression)` renders a given expression. A third returns the expression of the nearest ancestor folder that has one, for TRE-02.
 
-The expression is stored in the feature `labelExpression` (MDL-05); nothing is added to the model.
+The expression is stored in the feature `labelExpression` (MDL-05); nothing is added to the model. The objects and connections on a view that an expression walks over are MDL-08's, and the viewpoint's name is MDL-04's.
 
 ## 4. Java reference
 

@@ -61,7 +61,7 @@ Settings, with the Java app's names and defaults. Read here: `highlightUnusedEle
 
 **Decorations, must match** (`ModelTreeViewerLabelProvider`)
 
-- Italic: an element or relationship that no view shows, when `highlightUnusedElementsInModelTree` is on.
+- Italic: an element or relationship that no view shows (MDL-08 knows its boxes and lines), when `highlightUnusedElementsInModelTree` is on.
 - Bold: a row that matches while a filter is on. Bold and italic together when both hold.
 - Dimmed, when `viewpointsFilterModelTree` is on and the view in front is an ArchiMate view: an element whose type the view's viewpoint does not allow, and a relationship of which the source's or the target's type is not allowed (MDL-04). With no view open nothing is dimmed.
 - Icon: an element whose specialization has an image shows that image in place of the type's icon, when `showSpecializationIconsInModelTree` is on.
@@ -73,7 +73,7 @@ Settings, with the Java app's names and defaults. Read here: `highlightUnusedEle
 - No Refresh in the filter menu: the tree follows the model by itself.
 - Regular expressions are the system's. A pattern that only Java understands can behave differently.
 - A dimmed row has the system's secondary text colour, not the Java app's fixed grey (D-12).
-- Not in this spec, and in no row of PLAN.md: the Java tree's Go Into, Back and Home, its alphanumeric sorting (`treeAlphanumericSort`) and the colours a user gives to folders. Expand and Collapse are the outline's own.
+- Go Into, Back and Home, alphanumeric sorting and the colours a user gives to folders are TRE-04. Expand and Collapse are the outline's own.
 
 ## 5. UI on macOS
 

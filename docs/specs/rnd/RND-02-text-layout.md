@@ -23,7 +23,7 @@ In `ArchimateRendering`:
 - `TextLayout` also gives the width of a text on one line.
 - `ViewFont` gains its line height and its leading.
 
-Alignment and position are the values the model already holds (MDL-02); nothing is added to the model.
+Alignment and position are the values the model already holds (MDL-08); nothing is added to the model.
 
 ## 4. Java reference
 

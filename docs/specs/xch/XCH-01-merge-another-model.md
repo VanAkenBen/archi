@@ -49,7 +49,7 @@ Behaviour that must match:
 - **A side effect to keep.** Connecting a copied ArchiMate connection sets its relationship's ends to the concepts at the connection's ends. So a new view can change the ends of an existing relationship even with `update` off. The log then has a warning "Relationship '…' now connects '…' to '…'", and undo puts the ends back.
 - **Specializations.** Not found: added, with its image. Found with `update`: replaced, with its image. Otherwise untouched.
 - **Last pass,** whenever anything was done, with or without `update`: every ArchiMate connection in the target whose source or target object no longer shows its relationship's source or target is reconnected to the first object in the same view that does. If there is none, the connection is deleted. Each case is a warning.
-- **The log.** One line per folder, concept, view and specialization: added, synchronized or not updated, in the words of `messages.properties`, prefixed `[Info]` or `[Warn]`. An object is shown by its label, as the tree shows it.
+- **The log.** One line per folder, concept, view and specialization: added, synchronized or not updated, in the words of `messages.properties`, prefixed `[Info]` or `[Warn]`. An object is shown by its name, or by the default name of its type when it has none.
 - **Undo.** One compound command named "Import Model". A merge that changes nothing adds no undo step. After the merge the integrity check runs (`ModelChecker`, our MDL-07); its errors are shown in place of the log.
 - **Defaults.** Update off, update all off, show the log on. Update all can only be chosen with update on.
 
@@ -78,7 +78,7 @@ None here. CLI-02 adds `--importModel`, `--importModel.update` and `--importMode
 
 - Reads the other file with the normal reader, so an archive gives its images and an old model is repaired first (FMT-01, FMT-03, FMT-04).
 - Writes nothing itself. After a save the file is a normal model file. Ids come from the imported file unchanged, so the Java app sees the objects it would have after its own import.
-- Assumed: unknown content that FMT-04 keeps on an imported object comes along when the object is copied; an update leaves the target's own unknown content as it is.
+- Assumed: unknown content that FMT-05 keeps on an imported object comes along when the object is copied; an update leaves the target's own unknown content as it is.
 
 ## 8. Localization
 

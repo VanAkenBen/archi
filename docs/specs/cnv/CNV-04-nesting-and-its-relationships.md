@@ -9,7 +9,7 @@ An object can be put inside another: by dragging it there, or by creating it the
 ## 2. Click-through test
 
 1. Copy `native/Reference/corpus/testmodel1.archimate` to the Desktop and open the copy at "0 Blank View".
-2. Create a Business Actor "Company" and make it about 400 by 250. Create a Business Actor "Sales" beside it.
+2. Create a Business Actor, name it "Company" in the inspector and make it about 400 by 250. Create a second Business Actor beside it and name it "Sales".
 3. Drag "Sales" over "Company": "Company" is highlighted. Drop it. A sheet asks which relationship to create and lists Composition, Aggregation and Specialization, each with a sentence that names both actors. Choose Composition and confirm.
 4. "Sales" is inside "Company". The tree shows a new composition relationship from "Company" to "Sales". No line is drawn between them.
 5. Move "Company": "Sales" moves with it.
@@ -25,7 +25,7 @@ An object can be put inside another: by dragging it there, or by creating it the
 - `RemoveObjectCommand` and `AddObjectCommand` in `ArchimateModel`: take an object out of its parent, and add it to another with new bounds. Undo name of the pair: "Move Elements".
 - `CreateNestedConnectionsCommand` in `ArchimateModel` (Java: `CreateNestedArchimateConnectionsWithDialogCommand`): the new relationships the user chose, and the connections that were missing.
 - `NestedRelationChoice`: source object, target object, relationship type, reverse or not (Java: `NestedConnectionInfo`).
-- No new field in the model: nesting is the `child` of a `child` that MDL-02 already has.
+- No new field in the model: nesting is the `child` of a `child` that MDL-08 already has.
 
 ## 4. Java reference
 
@@ -71,7 +71,7 @@ Different on purpose:
 **Skills:** load `swiftui-pro` and `apple-hig` before building or reviewing this UI, `ios-accessibility` for the sheets, and `ios-localization` for the strings (CLAUDE.md).
 
 - Pointer: drag objects over a container and drop; or click or drag inside a container with a creation tool. Esc during the drag cancels.
-- Keyboard: select a container and press Return on a palette entry: the click of CNV-03 then falls in the middle of that container. Moving an existing object into or out of a container without the pointer needs a way to choose the target and is left to CNV-18. **Assumed.**
+- Keyboard: select one container and press Return or Space on a palette entry: the object is created in the middle of that container, with this spec's relationships step. Existing objects go into and out of a container without the pointer with Edit > Move Into Container and Move Out of Container, which CNV-23 builds on this spec's commands. **Assumed.** The one table of canvas keys is in CNV-23.
 - The sheet for one child: the title "Nested Elements Relationship", the Java message, a list with one row per type (its icon, name and sentence), and the buttons None (Esc) and Create (Return, default).
 - The sheet for several children: a table with the columns Child Element and Relationship, a pop-up button in each row, and the same two buttons.
 - Both sheets are standard SwiftUI sheets on the document window and work with the keyboard alone.
@@ -86,7 +86,7 @@ A nested object is written as a `child` inside its parent's `child`, with bounds
 
 ## 8. Localization
 
-New strings: Move Elements; Nested Elements Relationship; the two messages ("Select a relationship type if you wish to create a new relationship between '%@' and '%@'." and its plural); None; Create; (none); Child Element; Relationship; (reverse). The sentence per relationship type comes from the table RND-03 introduced, or is added here if it is not there.
+New strings: Move Elements; Nested Elements Relationship; the two messages ("Select a relationship type if you wish to create a new relationship between '%@' and '%@'." and its plural); None; Create; (none); Child Element; Relationship; (reverse). The sentence per relationship type is the one CNV-19 adds for its tooltips; if CNV-19 is not built yet, it is added here.
 
 ## 9. Tests
 

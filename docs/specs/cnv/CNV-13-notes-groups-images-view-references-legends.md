@@ -1,6 +1,6 @@
 # CNV-13 Notes, groups, images, view references, legends
 
-Milestone: M4 · Depends on: CNV-03, CNV-07, RND-14 · Introduces: creating and editing the non-ArchiMate objects
+Milestone: M4 · Depends on: CNV-03, CNV-07, CNV-20, RND-14 · Introduces: creating and editing the non-ArchiMate objects
 
 ## 1. Goal
 
@@ -21,7 +21,7 @@ A view holds more than ArchiMate elements: notes with free text, groups that hol
 
 ## 3. Data model
 
-No new model type: note, group, image object and view reference come from MDL-02, the legend's options from RND-14.
+No new model type: note, group, image object and view reference come from MDL-08, the legend's options from RND-14.
 
 New in `ArchimateCanvas`:
 
@@ -42,7 +42,7 @@ Classes, under `com.archimatetool.editor/src/com/archimatetool/editor/`:
 Behaviour that must match:
 
 - **Palette.** The group named "View" holds Note, Group and Legend, in that order, then the plain connection (not in this spec).
-- **A new note:** 185 by 80, text alignment left (1), text position top, border Dog Ear (0), no text. **A new group:** 400 by 140, named "Group", alignment left, border Tabbed (0). **A new legend:** a note named "Legend", 210 by 320, with the feature `legend` set to `display=15,rows=15,offset=0,color=1,sort=1`. All three take the default colours and gradient as CNV-03 gives them to a new element. After creation the in-place editor opens (CNV-03's rule and setting): on the text for a note, on the name for a group, not at all for a legend.
+- **A new note:** 185 by 80, text alignment left (1), text position top, border Dog Ear (0), no text. **A new group:** 400 by 140, named "Group", alignment left, border Tabbed (0). **A new legend:** a note named "Legend", 210 by 320, with the feature `legend` set to `display=15,rows=15,offset=0,color=1,sort=1`. All three take the default colours and gradient as CNV-03 gives them to a new element. After creation the in-place editor opens (CNV-20's rule and setting): on the text for a note, on the name for a group, not at all for a legend.
 - **Note.** The text is the `content` of the note. Editing in place changes `content` (undo name "Content"). The inspector has a multi-line Content field, applied when it loses focus, to every selected note. Border: 0 Dog Ear, 1 Rectangle, 2 None, attribute `borderType`. A note is not a container.
 - **Group.** Name and documentation as for an element; the name is edited in place by a click on the name, a double-click elsewhere shows the inspector. Border: 0 Tabbed, 1 Rectangle. A group is a container (CNV-04).
 - **Legend.** A note that has the feature `legend`. The options are one string, `display=<n>,rows=<n>,offset=<n>,color=<n>,sort=<n>`:
@@ -71,7 +71,7 @@ Different on purpose:
 - **Inspector, main pane:** for a note a multi-line Content field with the placeholder "Add some content text here"; for a group Name and Documentation; for an image object an Image button with the menu Set Image… and Remove Image, and Documentation.
 - **Inspector, Appearance pane** (CNV-11): a Border pop-up for a note (Dog Ear, Rectangle, None) and for a group (Tabbed, Rectangle); for an image object Border Color as a colour well with a None checkbox.
 - **Inspector, Legend pane** (the place of the Java app's Legend tab), a form: Concepts with the checkboxes Elements and Relationships; Specializations with the same two; Sort (Name, Category) and Color Scheme (None, Core, User) as pop-up menus; Rows per Column and Width Offset as number fields with steppers.
-- **Pointer path:** choose in the palette and click on the view; drag a view from the tree; double-click a reference. **Keyboard path:** create a note, group or legend with the new-element pop-up (CNV-15) or the palette's keyboard path (CNV-03); edit a selected note or group in place with the key CNV-03 gives in-place editing; File > Open View (⇧⌘O) opens the view of a selected reference; placing a view reference without a pointer is CNV-18's.
+- **Pointer path:** choose in the palette and click on the view; drag a view from the tree; double-click a reference. **Keyboard path:** create a note, group or legend with the new-element list (CNV-22) or the palette's keyboard path (CNV-03); edit a selected note or group in place with the key CNV-20 gives in-place editing; File > Open View (⇧⌘O) opens the view of a selected reference; placing a view reference without a pointer is Add to View (CNV-07).
 - VoiceOver reads a note by its text, a group by its name, a legend as "Legend" and a reference as "View reference" and the view's name; the canvas elements themselves come with CNV-18.
 
 ## 6. Automation

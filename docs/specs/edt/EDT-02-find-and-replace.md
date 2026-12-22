@@ -59,7 +59,7 @@ The app keeps the four options as settings, all off by default. The find and rep
 - No Direction. Forward and Backward become the buttons Next and Previous, with the Mac's ⌘G and ⇧⌘G (D-12).
 - Replace With is taken literally. The Java app hands it to `String.replaceAll`, where `$` and `\` have a meaning, so "$1" there gives an error. Step 8 shows the difference.
 - The Java dialog's lists of earlier texts are left out.
-- The Java app also finds and replaces in a view when a view is in front (`E/diagram/DiagramEditorFindReplaceProvider.java`). That is not in this spec and in no row of PLAN.md.
+- The Java app also finds and replaces in a view when a view is in front (`E/diagram/DiagramEditorFindReplaceProvider.java`). That is CNV-20, which builds on this spec.
 
 ## 5. UI on macOS
 

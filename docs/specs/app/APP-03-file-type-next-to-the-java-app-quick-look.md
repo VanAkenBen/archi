@@ -1,6 +1,6 @@
 # APP-03 File type next to the Java app; Quick Look
 
-Milestone: M2 · Depends on: APP-01 · Introduces: the file type declaration; the Quick Look preview and thumbnails
+Milestone: M2 · Depends on: APP-01, EXP-02 · Introduces: the file type declaration; the Quick Look preview and thumbnails
 
 ## 1. Goal
 
@@ -60,10 +60,10 @@ In this repository, under `com.archimatetool.editor/src/com/archimatetool/editor
 
 - **Exported type.** Identifier `io.github.vanakenben.archimate.model`; description "ArchiMate Model"; conforms to `public.data` and `public.content`; extension `archimate`.
 - **Document type.** That identifier; role Viewer; rank Alternate. No document icon of our own: Finder draws the thumbnail, and where it has none the icon it used before.
-- **Preview** (`ArchimateQuickLook`). A data-based preview: the extension reads the model and answers with one PDF, made by the PDF export of EXP-01. One page per view, every kind of view, in sidebar order. Each page has the size of its view's extent. A model without views gives one page with the model's name. A file that cannot be read gives no preview, and Finder falls back to its own. A model of a later version, or with unknown content, is shown without asking.
+- **Preview** (`ArchimateQuickLook`). A data-based preview: the extension reads the model and answers with one PDF, made by the PDF export of EXP-02. One page per view, every kind of view, in sidebar order. Each page has the size of its view's extent. A model without views gives one page with the model's name. A file that cannot be read gives no preview, and Finder falls back to its own. A model of a later version, or with unknown content (FMT-05), is shown without asking.
 - **Thumbnail** (`ArchimateThumbnail`). The first view in sidebar order, drawn by `ViewRenderer` (EXP-01) to fit the size Finder asks for, centred on white. A model without views, or one that cannot be read, gives no thumbnail.
 - **Sandbox** (D-11). Both extensions run in the App Sandbox, as the system requires, with read access to the one file they are given. They write nothing.
-- **Accessibility.** The PDF keeps its text as text (EXP-01), so VoiceOver can read a preview. The rest is the system's Quick Look window.
+- **Accessibility.** The PDF keeps its text as text (EXP-02), so VoiceOver can read a preview. The rest is the system's Quick Look window.
 - The builder's first step is to check that Quick Look calls both extensions for the exported type on macOS 27. If it does not, stop and ask.
 
 ## 6. Automation
@@ -83,7 +83,7 @@ One string, the kind "ArchiMate Model", in the app's `InfoPlist` String Catalog.
 - L1 Unit, in the package: the views of `Archisurance` in sidebar order (17, "Actor Cooperation view" first); of `Archisurance-exchange`, which also has a sketch and a canvas view; of `compatibility_test1`, which has none.
 - L1 Unit, on the code the extensions call: the preview of `Archisurance` is a PDF of 17 pages whose page sizes are the views' extents; of `model_zipped` a PDF of 2 pages; of `compatibility_test1` one page; `compatibility_test2` gives an error. The thumbnail of `Archisurance` at 512 by 512 fits in that size, keeps the first view's proportions and is not blank.
 - A check on the built app: its `Info.plist` holds the exported type and the document type of section 5, and each extension's `Info.plist` names that type in `QLSupportedContentTypes`.
-- L2 Parity: none new. The pages are drawn by the code EXP-01 checks.
+- L2 Parity: none new. The pages are drawn by the code EXP-01 and EXP-02 check.
 - L3 UI: none. Every screen here is Finder's or Quick Look's, so there is no screen of ours for Apple's accessibility audit; step 9 of the click-through covers VoiceOver.
 - L4 Performance: the preview of `large` (20 views of 100 objects) is ready in under 2 s, its thumbnail in under 200 ms, on this Mac.
 

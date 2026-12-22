@@ -59,7 +59,7 @@ Different on purpose:
 
 ## 6. Automation
 
-`--createEmptyModel <file.architemplate>`: the option is CLI-01's. Assumed: CLI-01 builds it without the template argument; this spec adds the argument. As in `com.archimatetool.commandline/src/com/archimatetool/commandline/providers/CreateEmptyModelProvider.java`: a file that does not exist ends the option with "… does not exist"; otherwise the model is made as in "New from a template" above, and the tool prints "Created empty model from template …".
+`--createEmptyModel <file.architemplate>`: the option is CLI-01's, which builds it without the template argument; this spec adds the argument. As in `com.archimatetool.commandline/src/com/archimatetool/commandline/providers/CreateEmptyModelProvider.java`: a file that does not exist ends the option with "… does not exist"; otherwise the model is made as in "New from a template" above, and the tool prints "Created empty model from template …".
 
 ## 7. File compatibility
 
@@ -74,7 +74,7 @@ The two menu items, the sheet, the chooser, the alerts and the "(new)" prefix.
 ## 9. Tests
 
 - **L1 Unit.** The Java bundle has no tests. Ours: write a template and read it back (name, description, key thumbnail, model); the entry order and the manifest's text; a manifest without `type`; the two reading errors; the thumbnail numbering with the key view first and the limit of 50; a new model from a template has new ids throughout and the "(new)" name; `TemplateManager` adds, lists, refuses a duplicate and removes.
-- **L2 Parity.** Reading: `customizable-report.architemplate` and, for the zip and manifest only, the four `.archicanvas` files in `com.archimatetool.canvas/templates/` (they are refused here with "Wrong template format."; CAN-01 reads them). The model taken from `customizable-report.architemplate` saves to the bytes of `native/Reference/5.12.1/template-customizable-report/saved.archimate`. Thumbnails are compared in size only: their text is drawn in another font (D-12).
+- **L2 Parity.** Reading: `customizable-report.architemplate` and, for the zip and manifest only, the four `.archicanvas` files in `com.archimatetool.canvas/templates/` (they are refused here with "Wrong template format."; CAN-02 reads them). The model taken from `customizable-report.architemplate` saves to the bytes of `native/Reference/5.12.1/template-customizable-report/saved.archimate`. Thumbnails are compared in size only: their text is drawn in another font (D-12).
 - **L3 UI.** Save a template from a test model, find it in the chooser, make a model from it. The accessibility audit of the sheet and the chooser in the light and the dark appearance.
 
 ## 10. Done when

@@ -4,7 +4,7 @@ Milestone: M1 · Depends on: MDL-05, MDL-06 · Introduces: XML reader; load erro
 
 ## 1. Goal
 
-The `ArchimateIO` target reads the XML of a model file into a model, with every object, every field and every reference in place. It refuses what the Java app refuses and tolerates what the Java app tolerates, and says which of the two happened. This spec reads a plain file in the current format. Archives and images come in FMT-03; old type names, repairs, later versions and unknown content in FMT-04.
+The `ArchimateIO` target reads the XML of a model file into a model, with every object, every field and every reference in place. It refuses what the Java app refuses and tolerates what the Java app tolerates, and says which of the two happened. This spec reads a plain file in the current format. Archives and images come in FMT-03, old type names and repairs in FMT-04, later versions and unknown content in FMT-05.
 
 ## 2. Click-through test
 
@@ -40,7 +40,7 @@ What must match:
 - **Text** in a text element is taken as it is, with its spaces, tabs and line ends. `&#xD;` gives a carriage return that stays in the text. A file with Windows line ends reads the same as one with Mac line ends.
 - **Values.** Whole numbers, `true` and `false`, and the folder type words of MDL-01. An absent attribute leaves the field at its default.
 - **References** are ids in attributes: `source`, `target`, `archimateElement`, `archimateRelationship`, `model` (the view a view reference points to), and the lists `targetConnections` and `profiles`, ids separated by spaces. They are resolved after the whole file is read, so one may point ahead. An id that nothing has refuses the file.
-- **Setting fields** goes through the model, so MDL-02's lists are right afterwards. Two details:
+- **Setting fields** goes through the model, so the lists of MDL-02 and MDL-08 are right afterwards. Two details:
   - A connection's `source` and `target` are set as read, and an object's `targetConnections` is filled from its own attribute, in that order. Nothing is worked out from the other side.
   - A `name` on an ArchiMate object, an ArchiMate connection or a view reference is dropped: the name of these is their concept's or view's.
 - **Ids** are kept as read. An object without an `id` gets a new one.
@@ -67,7 +67,7 @@ None. CLI-01 adds `--loadModel`.
 
 ## 7. File compatibility
 
-Reads plain `.archimate` XML of model version 5.0.0, written by the Java app on any platform. Writes nothing. A model this spec reads is not yet safe to save for three kinds of file, each closed by a later spec: one with images (FMT-03), one older than 5.0.0, and one with content the app does not know (both FMT-04).
+Reads plain `.archimate` XML of model version 5.0.0, written by the Java app on any platform. Writes nothing. A model this spec reads is not yet safe to save for three kinds of file, each closed by a later spec: one with images (FMT-03), one older than 5.0.0 (FMT-04), and one with content the app does not know (FMT-05).
 
 ## 8. Localization
 

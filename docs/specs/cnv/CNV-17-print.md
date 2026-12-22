@@ -4,7 +4,7 @@ Milestone: M4 · Depends on: CNV-01 · Introduces: printing a view
 
 ## 1. Goal
 
-A modeller prints the view in front: the whole view, not the part the window shows, on one page or spread over several. The Java app's four ways of fitting a view to paper are kept. Everything else is the system's: the print panel with its preview, paper size, orientation, page range and Save as PDF. The view is drawn on paper by the same code that draws it on screen and into a PDF (EXP-01), so the print is sharp at any size. Printing changes nothing in the model.
+A modeller prints the view in front: the whole view, not the part the window shows, on one page or spread over several. The Java app's four ways of fitting a view to paper are kept. Everything else is the system's: the print panel with its preview, paper size, orientation, page range and Save as PDF. The view is drawn on paper by the same code that draws it on screen (EXP-01) and into a PDF (EXP-02), so the print is sharp at any size. Printing changes nothing in the model.
 
 ## 2. Click-through test
 
@@ -73,7 +73,7 @@ Different on purpose:
 
 ## 6. Automation
 
-None. Export to PDF from the command line is EXP-01's.
+None. Export to PDF from the command line is EXP-02's.
 
 ## 7. File compatibility
 

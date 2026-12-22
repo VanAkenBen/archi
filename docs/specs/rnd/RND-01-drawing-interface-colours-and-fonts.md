@@ -1,10 +1,10 @@
 # RND-01 Drawing interface, colours and fonts
 
-Milestone: M2 · Depends on: MDL-02, FND-04 · Introduces: the drawing interface; the Core Graphics back end; colour values; the font to draw with: the system font by default, a file's own font as stored (D-12)
+Milestone: M2 · Depends on: MDL-08, FND-04 · Introduces: the drawing interface; the Core Graphics back end; colour values; the font to draw with: the system font by default, a file's own font as stored (D-12)
 
 ## 1. Goal
 
-Everything that draws a view draws through one small interface: figures, connections, labels and the legend. The screen, PNG and PDF, and later SVG (EXP-01), then come from the same code. This spec defines that interface and its Core Graphics back end, and adds the two values every figure needs: a colour, with the Java app's colour arithmetic, and the font a label is drawn with. No figure is drawn yet; RND-02 and RND-03 build on this.
+Everything that draws a view draws through one small interface: figures, connections, labels and the legend. The screen and PNG (EXP-01), and later PDF and SVG (EXP-02), then come from the same code. This spec defines that interface and its Core Graphics back end, and adds the two values every figure needs: a colour, with the Java app's colour arithmetic, and the font a label is drawn with. No figure is drawn yet; RND-02 and RND-03 build on this.
 
 ## 2. Click-through test
 
@@ -83,7 +83,7 @@ Different on purpose:
 - The default font and its size (D-12, D-14). No font scaling (D-14). No default font of the user's own: text-layout.md §7 leaves that to APP-04.
 - Every operation carries its own colour, alpha and line settings. Draw2D keeps them as state between `pushState` and `popState`, where a figure can leave one behind.
 - No colour or font registry. SWT needs them to free native resources.
-- No XOR mode (the marquee) and no dash scale: `FigureUtils.getLineDashScale` is a Windows workaround.
+- No XOR mode (the marquee, CNV-19) and no dash scale: `FigureUtils.getLineDashScale` is a Windows workaround.
 - Colours inside a view are fixed values. They do not follow the dark appearance or increased contrast (D-9).
 
 ## 5. UI on macOS
