@@ -22,8 +22,8 @@ Header line, taken from the PLAN.md row: `Milestone: <M0–M5> · Depends on: �
 ## Rules that apply to every spec
 
 - **The Java project is read-only.** Nothing outside `native/`, `docs/`, `scripts/`, `.claude/`, `CLAUDE.md` and `.gitignore` changes. The baseline for the port is upstream commit `04778f21a` (nine commits past release 5.12.1, model version 5.0.0); a spec checked against a later commit says so.
-- **Nothing is pushed (D-8, P11).** Branches, reviews and merges are local, and `dev` exists only on this Mac. `docs/`, `scripts/`, `.claude/` and `CLAUDE.md` never go to GitHub. `origin` is the fork `VanAkenBen/archi`; pushing to `upstream` is disabled in the clone and stays disabled. No pull requests, issues or comments on the original repository.
-- **Commit messages** contain no `#` followed by a number, no link to the original repository and no @name: once published, GitHub shows such references to the original project.
+- **Everything goes to the fork and only there (D-8, D-13).** `origin` is the fork `VanAkenBen/archi`, which is public. `dev` and the feature branches are pushed there and merged through pull requests inside the fork. Pushing to `upstream` is disabled in the clone and stays disabled. No pull requests, issues or comments on the original repository.
+- **Commit messages, pull request titles and descriptions** contain no `#` followed by a number, no link to the original repository and no @name: GitHub shows such references to the original project.
 - **Files (P3, P10).** Saving a model that was not changed gives the same bytes as the Java app. The model version stays 5.0.0. Nothing the Java app does not know goes into a model file; what the Java app wrote and we do not know is kept.
 - **Views (D-9).** A view looks the same as in the Java app on a Mac: bounds, text wrapping, anchors, routes and label positions, and also shapes, colours, line ends and the default font. Small antialiasing differences are accepted.
 - **Native look and feel (D-2).** Everything around a view uses standard Mac controls and Mac words (Settings, Inspector). No screen is modelled on the Java app's.
@@ -74,12 +74,12 @@ Read first:
 How to work:
 - Create a feature branch off the latest dev: feat/fnd-01-repository-workspace-and-rules.
 - Load the skills the spec names before writing code, plus swift-concurrency for async or actor code and swift-testing-pro for tests.
-- Build only what the spec asks for, in the simplest way that works. Never change the Java project. Never push, and never open a pull request.
+- Build only what the spec asks for, in the simplest way that works. Never change the Java project.
 - If anything is unclear or seems wrong, ask me numbered questions before guessing.
 - Write the tests the spec lists and run only those.
 - Commit in small steps with conventional messages; no '#<number>', no link to the original repository and no @name in a message.
 
 When it's done:
 - Tell me how to run the click-through test from section 2, and what you verified yourself.
-- Leave the work committed on your branch. Don't merge it: I merge into dev with /sync once the review is clean and the click-through passes.
+- Push your branch and open a pull request into dev inside the fork: gh pr create --repo VanAkenBen/archi --base dev --head <your branch>. Never on the original repository. Don't merge it: it is merged with /sync once the review is clean and the click-through passes.
 ```

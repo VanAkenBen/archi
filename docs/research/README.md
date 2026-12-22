@@ -252,6 +252,7 @@ Taken with the owner. They win over everything else in these documents.
 | D-9 | 2026-12-21 | A view looks the same in both apps: layout, shapes, colours, line ends and the default font follow the Java app. The native look and feel (D-2) is for everything around a view. |
 | D-10 | 2026-12-21 | Bundle identifier `io.github.vanakenben.archimate`, chosen at the owner's request to be simple and logical: it follows the fork's address and claims nobody else's domain. Builds are signed to run locally until a release is near; the identifier is one build setting. |
 | D-11 | 2026-12-21 | The app runs in the App Sandbox from the first build. |
+| D-13 | 2026-12-22 | Branches, pull requests and reviews live on the owner's fork, `VanAkenBen/archi`, which is public. `dev` and the feature branches are pushed there, with `docs/`, `scripts/`, `.claude/` and `CLAUDE.md`, and each branch is merged into `dev` through a pull request inside the fork. Nothing goes to the original repository. Replaces P11. A public fork is not a release (D-5). |
 
 ### Proposed defaults
 
@@ -269,7 +270,7 @@ These become decisions once the owner confirms them.
 | P8 | English first; String Catalogs from the first spec. |
 | P9 | The reference is the released Java app 5.12.1, run through its command line. |
 | P10 | Unknown attributes and elements survive a save; a file with a later model version asks before saving. |
-| P11 | Nothing is pushed while the app is being built: branches, reviews and merges are local, and `dev` exists only on this Mac. Our working files (`docs/`, `scripts/`, `.claude/`, `CLAUDE.md`) never go to GitHub. |
+| P11 | Decided otherwise: D-13. |
 | P12 | If the app is offered upstream, it goes as a clean branch cut from `upstream/master` that holds only `native/`, following upstream's rules: an issue first, a draft pull request to `master`, one squashed commit rebased on the latest `master`, and a statement of where an AI was used. |
 
 ## 9. Open questions
