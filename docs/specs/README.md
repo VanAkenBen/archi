@@ -42,7 +42,7 @@ Header line, taken from the PLAN.md row: `Milestone: <M0–M5> · Depends on: �
 |---|---|---|
 | L1 Unit | Pure logic, including the Java tests carried over to Swift Testing | Always where there is logic |
 | L2 Parity | Output compared with the Java app's reference output (FND-02): saved bytes, CSV, exchange XML, element bounds, view pictures | Any spec that reads, writes, lays out or draws |
-| L3 UI | XCUITest on the Mac | Any spec with screens |
+| L3 UI | XCUITest on the Mac; from APP-01 on with Apple's accessibility audit on every screen (CLAUDE.md) | Any spec with screens |
 | L4 Performance | Open, draw and drag with the large model | Rendering and canvas specs |
 
 ### Test scope
