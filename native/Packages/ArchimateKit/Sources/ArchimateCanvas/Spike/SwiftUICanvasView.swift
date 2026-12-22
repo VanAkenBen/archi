@@ -36,6 +36,7 @@ struct SwiftUICanvasView: View {
         }
         .overlay(alignment: .topLeading) {
             LabelEditor(state: state)
+                .ignoresSafeArea()
         }
         .simultaneousGesture(
             MagnifyGesture()

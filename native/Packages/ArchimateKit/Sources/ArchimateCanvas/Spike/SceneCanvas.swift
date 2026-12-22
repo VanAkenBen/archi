@@ -56,14 +56,17 @@ struct SceneCanvas: View {
         .accessibilityLabel("Diagram")
         .accessibilityChildren {
             // A canvas has no elements of its own: VoiceOver gets one per visible box.
-            ForEach(scene.boxes.filter { $0.frame.intersects(state.visibleArea) }) { box in
-                let frame = state.viewFrame(ofBox: box.id)
-                Color.clear
-                    .frame(width: frame.width, height: frame.height)
-                    .accessibilityElement()
-                    .accessibilityLabel(box.name)
-                    .accessibilityAddTraits(selection.contains(box.id) ? .isSelected : [])
-                    .position(x: frame.midX, y: frame.midY)
+            // In a ZStack each of them can take its place over the box; without it they are stacked.
+            ZStack {
+                ForEach(scene.boxes.filter { $0.frame.intersects(state.visibleArea) }) { box in
+                    let frame = state.viewFrame(ofBox: box.id)
+                    Color.clear
+                        .frame(width: frame.width, height: frame.height)
+                        .accessibilityElement()
+                        .accessibilityLabel(box.name)
+                        .accessibilityAddTraits(selection.contains(box.id) ? .isSelected : [])
+                        .position(x: frame.midX, y: frame.midY)
+                }
             }
         }
     }

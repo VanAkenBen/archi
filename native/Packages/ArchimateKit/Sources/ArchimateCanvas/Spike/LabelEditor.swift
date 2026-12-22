@@ -21,6 +21,8 @@ struct LabelEditor: View {
                 .focused($isFocused)
                 .onSubmit { state.endEditing(commit: true) }
                 .onExitCommand { state.endEditing(commit: false) }
+                // Not enough after a real double-click: the field appears but the keyboard stays with the
+                // window (CanvasSpikeUITests). It works when editing starts from code.
                 .onAppear { isFocused = true }
         }
     }
