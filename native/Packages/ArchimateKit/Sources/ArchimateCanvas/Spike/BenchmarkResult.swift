@@ -46,9 +46,11 @@ public struct BenchmarkResult: Sendable {
     public let scroll: Timing
     public let zoom: Timing
     public let drag: Timing
-    /// Memory in use after the first draw, and the most seen after any of the three scripts.
+    /// Memory in use after the first draw, the most seen after any of the three scripts,
+    /// and two seconds after the last one.
     public let memoryAfterFirstDraw: Int
     public let memoryPeak: Int
+    public let memoryAtRest: Int
     public let framesPerSecond: Double
     /// The share of the run in which the Mac's processor had nothing else to do, from 0 to 1.
     public let processorIdle: Double
@@ -63,7 +65,8 @@ public struct BenchmarkResult: Sendable {
           zoom:       \(zoom.summary)
           drag:       \(drag.summary)
           memory:     \(Self.text(Double(memoryAfterFirstDraw) / megabyte)) MB after the first draw, \
-        \(Self.text(Double(memoryPeak) / megabyte)) MB at most
+        \(Self.text(Double(memoryPeak) / megabyte)) MB at most, \
+        \(Self.text(Double(memoryAtRest) / megabyte)) MB two seconds after the last script
         """
     }
 

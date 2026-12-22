@@ -26,13 +26,14 @@ struct SceneCanvas: View {
             )
             context.translateBy(x: -origin.x, y: -origin.y)
             context.scaleBy(x: zoom, y: zoom)
+            // Centres the lines of a label on each other; the label as a whole is centred below.
+            context.environment.multilineTextAlignment = .center
 
             for box in scene.boxes where box.frame.intersects(clip) {
                 context.fill(Path(box.frame), with: .color(Self.fills[box.fill]))
                 context.stroke(Path(box.frame.insetBy(dx: 0.5, dy: 0.5)), with: .color(Color(white: 0.35)), lineWidth: 1)
                 // The label is the system's body text, broken into lines by SwiftUI (D-12, D-14).
                 let label = context.resolve(Text(box.name).font(.body).foregroundStyle(.black))
-                // A canvas cannot centre each line: the lines start together, in a block that is centred.
                 let room = CGRect(
                     x: box.frame.minX + Self.margin, y: box.frame.minY + Self.margin,
                     width: box.frame.width - 2 * Self.margin, height: box.frame.height - Self.margin

@@ -68,12 +68,16 @@ public enum CanvasBenchmark {
         }
         memory.append(Footprint.current() - baseline)
 
+        // At rest: two seconds later, when the caches for scrolling and zooming have been given back.
+        _ = await measure(Int(2 * drag.framesPerSecond), on: driver.view, meter: meter) { _ in }
+        let memoryAtRest = Footprint.current() - baseline
+
         window.close()
         return BenchmarkResult(
             candidate: candidate,
             firstDraw: firstDraw * 1_000, firstDrawProcessor: firstDrawProcessor * 1_000,
             scroll: scroll.timing, zoom: zoom.timing, drag: drag.timing,
-            memoryAfterFirstDraw: memory[0], memoryPeak: memory.max() ?? 0,
+            memoryAfterFirstDraw: memory[0], memoryPeak: memory.max() ?? 0, memoryAtRest: memoryAtRest,
             framesPerSecond: scroll.framesPerSecond,
             processorIdle: ProcessorLoad.now().idleShare(since: load)
         )
