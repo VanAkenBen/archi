@@ -1,0 +1,17 @@
+[
+  {"id": "839", "kind": "element", "x": 976, "y": 220, "width": -2, "height": -2},
+  {"id": "803", "kind": "element", "x": 650, "y": 620, "width": 252, "height": 110},
+  {"id": "794", "kind": "element", "x": 316, "y": 620, "width": -2, "height": -2},
+  {"id": "673", "kind": "element", "x": 976, "y": 420, "width": -2, "height": -2},
+  {"id": "674", "kind": "element", "x": 656, "y": 220, "width": -2, "height": -2},
+  {"id": "837", "kind": "element", "x": 36, "y": 220, "width": -2, "height": -2},
+  {"id": "793", "kind": "element", "x": 20, "y": 620, "width": 256, "height": 110},
+  {"id": "791", "kind": "element", "x": 656, "y": 20, "width": -2, "height": -2},
+  {"id": "676", "kind": "element", "x": 1296, "y": 420, "width": -2, "height": -2},
+  {"id": "675", "kind": "element", "x": 656, "y": 420, "width": -2, "height": -2},
+  {"id": "795", "kind": "element", "x": 956, "y": 620, "width": 266, "height": 110},
+  {"id": "792", "kind": "element", "x": 336, "y": 420, "width": -2, "height": -2},
+  {"id": "796", "kind": "element", "x": 1276, "y": 620, "width": 260, "height": 110},
+  {"id": "946", "kind": "element", "x": 36, "y": 420, "width": -2, "height": -2},
+  {"id": "838", "kind": "element", "x": 656, "y": 880, "width": -2, "height": -2}
+]

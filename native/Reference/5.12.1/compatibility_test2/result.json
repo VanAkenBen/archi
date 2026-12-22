@@ -1,0 +1,4 @@
+{
+  "loaded": false,
+  "message": "Cannot open 'native/Reference/corpus/compatibility_test2.archimate'. This model is incompatible.\nPackage with uri 'http://www.archimatetool.com/Bogus' not found. (file:native/Reference/corpus/compatibility_test2.archimate, 2, 113)\nClass 'model' is not found or is abstract. (file:native/Reference/corpus/compatibility_test2.archimate, 2, 113)"
+}

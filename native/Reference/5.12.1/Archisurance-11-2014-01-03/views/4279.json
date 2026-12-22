@@ -1,0 +1,13 @@
+[
+  {"id": "849", "kind": "element", "x": 460, "y": 50, "width": 240, "height": 120},
+  {"id": "1393", "kind": "element", "x": 460, "y": 250, "width": 240, "height": 120},
+  {"id": "1800", "kind": "element", "x": 80, "y": 50, "width": 240, "height": 120},
+  {"id": "1793", "kind": "element", "x": 80, "y": 250, "width": 240, "height": 120},
+  {"id": "4289", "kind": "object", "x": 20, "y": 20, "width": 1040, "height": 440},
+  {"id": "855", "kind": "element", "x": 780, "y": 610, "width": 240, "height": 120},
+  {"id": "1399", "kind": "element", "x": 60, "y": 690, "width": 240, "height": 120},
+  {"id": "861", "kind": "element", "x": 780, "y": 770, "width": 240, "height": 120},
+  {"id": "843", "kind": "element", "x": 420, "y": 690, "width": 240, "height": 120},
+  {"id": "4299", "kind": "object", "x": 20, "y": 540, "width": 1040, "height": 460},
+  {"id": "1813", "kind": "element", "x": 60, "y": 1080, "width": 240, "height": 120}
+]

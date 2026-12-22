@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd" identifier="id-90d446fc-1613-4df5-994e-9d89279e0114">
+  <name>Test Model</name>
+  <documentation>Test Purpose</documentation>
+  <properties>
+    <property propertyDefinitionRef="propid-1">
+      <value>v1</value>
+    </property>
+  </properties>
+  <elements>
+    <element identifier="id-97b99ae7-8742-4c92-a984-b2e6ea82fb07" xsi:type="BusinessRole">
+      <name>BR2</name>
+      <documentation>BR2 Documentation</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value>v1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="id-5dde26f7-9d5e-4685-aada-5d66ad27bdb0" xsi:type="BusinessActor">
+      <name>BA1</name>
+      <documentation>BA1 Documentation</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value>v1</value>
+        </property>
+      </properties>
+    </element>
+    <element identifier="bfb40b14-442f-4ba2-a7e3-c2339093692c" xsi:type="BusinessRole">
+      <name>BR1</name>
+      <documentation>BR1 Documentation</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value>v1</value>
+        </property>
+      </properties>
+    </element>
+  </elements>
+  <relationships>
+    <relationship identifier="e3ae7a88-0a0e-4431-82af-c89405bd3196" source="id-5dde26f7-9d5e-4685-aada-5d66ad27bdb0" target="bfb40b14-442f-4ba2-a7e3-c2339093692c" xsi:type="Assignment">
+      <name>Rel1</name>
+      <documentation>Rel1 Documentation</documentation>
+      <properties>
+        <property propertyDefinitionRef="propid-1">
+          <value>v1</value>
+        </property>
+      </properties>
+    </relationship>
+  </relationships>
+  <propertyDefinitions>
+    <propertyDefinition identifier="propid-1" type="string">
+      <name>p1</name>
+    </propertyDefinition>
+  </propertyDefinitions>
+  <views>
+    <diagrams>
+      <view identifier="c1caef93-5f60-4532-afe7-f82bc1bdebb1" xsi:type="Diagram">
+        <name>View 1</name>
+        <properties>
+          <property propertyDefinitionRef="propid-1">
+            <value>v1</value>
+          </property>
+        </properties>
+        <node identifier="id-79aaea77-2617-49e1-811b-ac9f7a7b6087" elementRef="id-5dde26f7-9d5e-4685-aada-5d66ad27bdb0" xsi:type="Element" x="83" y="68" w="120" h="55">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="b879af1c-25e7-4950-8b0c-e1491607be4f" elementRef="bfb40b14-442f-4ba2-a7e3-c2339093692c" xsi:type="Element" x="360" y="72" w="120" h="55">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-191ff954-5491-41cd-abc2-a410af3527e0" elementRef="id-97b99ae7-8742-4c92-a984-b2e6ea82fb07" xsi:type="Element" x="360" y="180" w="120" h="55">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <connection identifier="id-90167055-d042-4a67-8868-d967c4984808" relationshipRef="e3ae7a88-0a0e-4431-82af-c89405bd3196" xsi:type="Relationship" source="id-79aaea77-2617-49e1-811b-ac9f7a7b6087" target="b879af1c-25e7-4950-8b0c-e1491607be4f">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+      </view>
+      <view identifier="c6443ba3-18a6-4695-94ec-0e6845d0f42f" xsi:type="Diagram">
+        <name>View 2</name>
+        <properties>
+          <property propertyDefinitionRef="propid-1">
+            <value>v1</value>
+          </property>
+        </properties>
+        <node identifier="id-6182a68e-5c80-48ac-9486-9fdf53f793c0" elementRef="id-5dde26f7-9d5e-4685-aada-5d66ad27bdb0" xsi:type="Element" x="83" y="68" w="120" h="55">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <node identifier="id-485e3618-62f5-41bd-ab86-f0a9d5addd51" elementRef="bfb40b14-442f-4ba2-a7e3-c2339093692c" xsi:type="Element" x="360" y="72" w="120" h="55">
+          <style>
+            <fillColor r="255" g="255" b="181" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+        <connection identifier="fc2c4d25-d783-4f2c-98f2-169cac427f23" relationshipRef="e3ae7a88-0a0e-4431-82af-c89405bd3196" xsi:type="Relationship" source="id-6182a68e-5c80-48ac-9486-9fdf53f793c0" target="id-485e3618-62f5-41bd-ab86-f0a9d5addd51">
+          <style>
+            <lineColor r="0" g="0" b="0" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </connection>
+      </view>
+    </diagrams>
+  </views>
+</model>

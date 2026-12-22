@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:archimate="http://www.archimatetool.com/archimate" name="Test" id="70efed0e" version="5.0.0">
+  <folder name="Strategy" id="id-00000000000000000000000000000001" type="strategy"/>
+  <folder name="Business" id="id-00000000000000000000000000000002" type="business"/>
+  <folder name="Application" id="id-00000000000000000000000000000003" type="application"/>
+  <folder name="Technology &amp; Physical" id="id-00000000000000000000000000000004" type="technology"/>
+  <folder name="Motivation" id="id-00000000000000000000000000000005" type="motivation"/>
+  <folder name="Implementation &amp; Migration" id="id-00000000000000000000000000000006" type="implementation_migration"/>
+  <folder name="Other" id="id-00000000000000000000000000000007" type="other"/>
+  <folder name="Relations" id="id-00000000000000000000000000000008" type="relations"/>
+  <folder name="Views" id="id-00000000000000000000000000000009" type="diagrams"/>
+</archimate:model>

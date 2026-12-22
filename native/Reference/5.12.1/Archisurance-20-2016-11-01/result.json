@@ -1,0 +1,10 @@
+{
+  "loaded": true,
+  "message": null,
+  "elements": 120,
+  "relationships": 178,
+  "views": 17,
+  "exportErrors": [
+    "org.xml.sax.SAXParseException; lineNumber: 1874; columnNumber: 105; cvc-minInclusive-valid: Value '-1' is not facet-valid with respect to minInclusive '1' for type 'positiveInteger'."
+  ]
+}

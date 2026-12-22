@@ -1,0 +1,9 @@
+[
+  {"id": "33c51fac-f19b-4070-8a2c-bc3383a43c35", "kind": "view", "x": 20, "y": 768, "width": 240, "height": 110},
+  {"id": "9784239c-1fe2-40fb-9d4f-6a5fa0ef6786", "kind": "element", "x": 940, "y": 542, "width": 240, "height": 110},
+  {"id": "1edc89ca-f657-4994-91ef-b6f6174a52e0", "kind": "element", "x": 814, "y": 456, "width": 530, "height": 230},
+  {"id": "2b82e9b6-40fb-4b63-a3d0-ad18807e4ca5", "kind": "object", "x": 598, "y": 48, "width": 890, "height": 266},
+  {"id": "3870395c-377b-4fe1-ba9f-5437f4204d2b", "kind": "view", "x": 20, "y": 552, "width": 240, "height": 110},
+  {"id": "4165", "kind": "view", "x": 20, "y": 270, "width": 240, "height": 110},
+  {"id": "8ca8f8f4-1d9e-481b-bfe3-847f66e51510", "kind": "object", "x": 58, "y": 20, "width": 370, "height": 160}
+]

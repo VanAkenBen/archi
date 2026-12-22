@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.opengroup.org/xsd/archimate/3.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.opengroup.org/xsd/archimate/3.0/ http://www.opengroup.org/xsd/archimate/3.1/archimate3_Diagram.xsd" identifier="id-8bd088d25a2c446485d1a4011ea7b2f3">
+  <name />
+  <properties>
+    <property propertyDefinitionRef="propid-7">
+      <value>false</value>
+    </property>
+    <property propertyDefinitionRef="propid-8">
+      <value>false</value>
+    </property>
+    <property propertyDefinitionRef="propid-9">
+      <value>false</value>
+    </property>
+    <property propertyDefinitionRef="propid-10">
+      <value>false</value>
+    </property>
+    <property propertyDefinitionRef="propid-11">
+      <value>false</value>
+    </property>
+    <property propertyDefinitionRef="propid-12">
+      <value>false</value>
+    </property>
+    <property propertyDefinitionRef="propid-13">
+      <value>false</value>
+    </property>
+    <property propertyDefinitionRef="propid-14">
+      <value>false</value>
+    </property>
+    <property propertyDefinitionRef="propid-15">
+      <value>false</value>
+    </property>
+    <property propertyDefinitionRef="propid-16">
+      <value>true</value>
+    </property>
+  </properties>
+  <propertyDefinitions>
+    <propertyDefinition identifier="propid-4" type="string">
+      <name>Report:Model:Cover:Background</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-5" type="string">
+      <name>Report:Model:Header:Background</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-9" type="string">
+      <name>Report:Model:Hide:Application</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-8" type="string">
+      <name>Report:Model:Hide:Business</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-12" type="string">
+      <name>Report:Model:Hide:Implementation&amp;Migration</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-11" type="string">
+      <name>Report:Model:Hide:Motivation</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-13" type="string">
+      <name>Report:Model:Hide:Other</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-14" type="string">
+      <name>Report:Model:Hide:Relations</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-7" type="string">
+      <name>Report:Model:Hide:Strategy</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-10" type="string">
+      <name>Report:Model:Hide:Technology&amp;Physical</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-16" type="string">
+      <name>Report:Model:Hide:ViewNumbering</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-15" type="string">
+      <name>Report:Model:Hide:Views</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-3" type="string">
+      <name>Report:View:Detailed</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-1" type="string">
+      <name>Report:View:Hide</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-2" type="string">
+      <name>Report:View:Hide:Diagram</name>
+    </propertyDefinition>
+    <propertyDefinition identifier="propid-6" type="string">
+      <name>Report:View:Tag</name>
+    </propertyDefinition>
+  </propertyDefinitions>
+  <views>
+    <diagrams>
+      <view identifier="id-4f665c605ffe4874a6755f92dcf76168" xsi:type="Diagram">
+        <name>Default View</name>
+      </view>
+      <view identifier="id-f912c95f9611406bb67fae1f7660e62e" xsi:type="Diagram">
+        <name>_READ_ME_</name>
+        <properties>
+          <property propertyDefinitionRef="propid-1">
+            <value>true</value>
+          </property>
+          <property propertyDefinitionRef="propid-2">
+            <value>(unused. here only to reference it once in global properties list)</value>
+          </property>
+          <property propertyDefinitionRef="propid-3">
+            <value>(unused. here only to reference it once in global properties list)</value>
+          </property>
+          <property propertyDefinitionRef="propid-4">
+            <value>(unused. here only to reference it once in global properties list)</value>
+          </property>
+          <property propertyDefinitionRef="propid-5">
+            <value>(unused. here only to reference it once in global properties list)</value>
+          </property>
+          <property propertyDefinitionRef="propid-6">
+            <value>(unused. here only to reference it once in global properties list)</value>
+          </property>
+        </properties>
+        <node identifier="id-cfc00967999e4dfe8c721afbfef810d6" xsi:type="Label" x="12" y="12" w="685" h="745">
+          <label>Properties that follow are used by the "Customizable Report"
+
+There are two types of properties: "model wide" or "view only". "model wide" properties affect the whole report where "view only" properties impact only the rendering of the view having them set.
+
+
+MODEL WIDE PROPERTIES
+
+Report:Model:Hide:Strategy
+	Set to "true" to hide the list of strategy concepts.
+Report:Model:Hide:Business
+	Set to "true" to hide the list of business concepts.
+Report:Model:Hide:Application
+	Set to "true" to hide the list of application concepts.
+Report:Model:Hide:Technology&amp;Physical
+	Set to "true" to hide the list of technlology and physical concepts.
+Report:Model:Hide:Motivation
+	Set to "true" to hide the list of motivation extension concepts
+Report:Model:Hide:Implementation&amp;Migration
+	Set to "true" to hide the list of implementation &amp; migration extension concepts.
+Report:Model:Hide:Other
+	Set to "true" to hide the list of connectors and groupings.
+Report:Model:Hide:Relations
+	Set to "true" to hide the list of relations. 
+Report:Model:Hide:Views
+	Set to "true" to hide the list of views.
+Report:Model:Hide:ViewNumbering
+	Set to "true" to hide numbering at the begining of view name (regexp '^[0-9.]* ').
+Report:Model:Cover:Background
+	URL or path to an image used on the cover (595 x 842).
+	If unset a default image is used. Set it to "null" to disable it.
+Report:Model:Header:Background
+	URL or path to an image used on page header (595 x 50).
+	If unset a default image is used. Set it to "null" to disable it.
+
+
+VIEW ONLY PROPERTIES
+
+Report:View:Detailed
+	Set to "true" to show a detailed list of elements.
+Report:View:Hide
+	Set to "true" to hide the view.
+Report:View:Hide:Diagram
+	Set to "true" to hide the diagram.&#xD;
+Report:View:Tag&#xD;
+	Use this property to tag a view (you can use this property multiple time). Tags can then be used to create a report containing only one specific tag. To do this add "#tagname" to the end of the report title (case insensitive). You can make a view visible for all tag using the special tag "all".</label>
+          <style>
+            <fillColor r="246" g="246" b="216" a="100" />
+            <lineColor r="92" g="92" b="92" a="100" />
+            <font name="Lucida Grande" size="12">
+              <color r="0" g="0" b="0" />
+            </font>
+          </style>
+        </node>
+      </view>
+    </diagrams>
+  </views>
+</model>
