@@ -51,5 +51,7 @@ Carried over from Swift Business Studio; each one cost something there.
 - Erasing a simulator (`xcrun simctl erase <udid>`) only moves its data to `$TMPDIR/Deleting-<uuid>/`. Ask the owner first, and afterwards remove those folders for the erased UDIDs and check `df` again. The script doesn't do this.
 - APFS is case-insensitive: `test -d x/Build` also matches a project's `build/`. Match folder names exactly (`ls | grep -x`) before deleting anything by name.
 - Under `set -o pipefail`, `cmd | grep -q` can report no match: grep quits early, the writer gets SIGPIPE and the pipeline fails. The script has no `| grep -q`: capture the output, then `grep -q … <<< "$X"`, and guard empty output first.
+- A review checkout in a session's scratchpad, built with `xcodebuild` without `-derivedDataPath`, leaves a folder in Xcode's DerivedData whose `WorkspacePath` is outside the repo, so the script does not match it. Build review checkouts with `-derivedDataPath .derived`; otherwise remove that folder by hand once its `WorkspacePath` is gone.
+- An app target that was removed (the `CanvasSpike` app of FND-04) leaves its data in `~/Library/Containers/<bundle id>`, also for its UI test runner. The script does not look there, and macOS lets a shell empty such a folder but not delete it ("Operation not permitted"). Do not work around that; tell the owner, who can remove the folder in the Finder.
 
 When a cleanup teaches you something new (a new kind of leftover, a false positive), add it to the script or to this list in the same session.
