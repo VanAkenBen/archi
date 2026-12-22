@@ -128,6 +128,7 @@ Spec files go in `docs/specs/<prefix in lower case>/<ID>-<short-name>.md` and fo
 
 - Files come before pictures and pictures before editing, so each layer is checked against the Java app before the next builds on it.
 - FND-03 and FND-04 come first because their answers shape RND-02 and CNV-01. Since D-12 the system lays out text, which makes RND-02 small; CNV-01 is still the spec most likely to be wrong.
+- FND-04 leaves one point for RND-01 and CNV-01 (D-15): zooming a view of 2,000 boxes at 25% draws some 900 labelled boxes again for every frame, and the slowest of those frames take longer than 16 ms. The benchmark records it as a known issue until one of the two specs solves it.
 - The "#" column is the build order. When a spec was split, its first part kept the ID and its second part got the next free number of the prefix, so the IDs no longer run in order: CNV-19 follows CNV-01.
 - RND-04 to RND-08 come after RND-16. RND-04 builds the figures that several layers share, so RND-05 and RND-06 come after it. RND-07, RND-08, RND-09 and RND-12 do not depend on each other and can be built in parallel sessions. So can most of M3 after EDT-01 and most of M5.
 - MDL-06 is in M1 although sketch and canvas views are edited only in M5: without those classes a file that holds one cannot be saved.
@@ -136,7 +137,7 @@ Spec files go in `docs/specs/<prefix in lower case>/<ID>-<short-name>.md` and fo
 
 ## Open after writing the specs
 
-The specs of M1 to M5 were written on 2026-12-22, before M0 was finished and before FND-04 was decided. The owner then had the sixteen specs that looked too big split, and the Java features that no spec covered added. That brought the plan from 76 to 94 specs.
+The specs of M1 to M5 were written on 2026-12-22, before M0 was finished and before FND-04 was decided. FND-04 has since been decided as those specs assumed: the canvas is one AppKit view that draws with Core Graphics and Core Text (D-15), so where a spec says "Assumed: P6", read D-15. The owner then had the sixteen specs that looked too big split, and the Java features that no spec covered added. That brought the plan from 76 to 94 specs.
 
 Where the documents made no choice, a spec takes the simplest reading and marks it "Assumed:"; the owner confirms or changes those when the spec is built. What follows is about the plan itself. None of it is decided.
 
@@ -145,7 +146,6 @@ Where the documents made no choice, a spec takes the simplest reading and marks 
 - **Licence of ported Draw2D code** (RND-10, RND-11, RND-13). The routers, anchors and label locators are ports of code under the Eclipse Public License 2.0. This repository is MIT and the fork is public.
 - **How a model lives in memory** (MDL-01). Assumed: model classes are `@Observable`, not `Sendable` and not tied to an actor; the app keeps a model on the main actor. Every later spec builds on this.
 - **Unknown content against byte-exact saves** (FMT-05, P3 against P10). Assumed: unknown attributes and elements are kept only in files that state model version 5.0.0 or later; in older files they are dropped, as the Java app does.
-- **Canvas technology** (CNV-01 and the RND specs). The specs were written for P6 and mark it "Assumed". The owner has since chosen the same in the FND-04 session (D-15: one AppKit view); that decision arrives with the FND-04 branch.
 
 **Other points**
 

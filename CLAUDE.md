@@ -35,6 +35,7 @@ Command-line builds go to `.derived/` at the repo root, never to the default Der
 
 ```bash
 swift test --package-path native/Packages/ArchimateKit --filter ArchimateModelTests
+swift test -c release --package-path native/Packages/ArchimateKit --filter CanvasBenchmarkTests
 xcodebuild test -workspace native/Archimate.xcworkspace -scheme Archimate -destination 'platform=macOS' -derivedDataPath .derived
 swift run --package-path native/Packages/ArchimateKit archimate --version
 ```

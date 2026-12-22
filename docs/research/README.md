@@ -255,7 +255,8 @@ Taken with the owner. They win over everything else in these documents.
 | D-12 | 2026-12-22 | The owner: "We do not need to match color or UI, we want a native app using Apples defaults, I only want to match the navigation as much as possible." Read next to D-2: no screen copies the Java app's colours or layout, the app takes the system's defaults, and what is carried over from the Java app is how one gets around in it. Asked whether this also covers the inside of a view (D-9), the owner: "Shapes of the diagram objects, but for all navigation like toolbar, sidebar, inspector use the default AppKit/SwiftUI components". The owner also chose that inside a diagram labels use Apple's system font and its own line breaks: they need not use Lucida Grande 12 or wrap where the Java app wraps. So D-12 narrows D-9: the shapes of diagram objects still follow the Java app, the default font and the text wrapping do not. |
 | D-13 | 2026-12-22 | Branches, pull requests and reviews live on the owner's fork, `VanAkenBen/archi`, which is public. `dev` and the feature branches are pushed there, with `docs/`, `scripts/`, `.claude/` and `CLAUDE.md`, and each branch is merged into `dev` through a pull request inside the fork. Nothing goes to the original repository. Replaces P11. A public fork is not a release (D-5). |
 | D-14 | 2026-12-22 | Asked at which size a label without a font of its own is drawn, the owner: "Can we use Apples default sizes so dynamic type works?" So such a label uses the system's standard text style at the size the system gives, not a fixed 12 points, and follows the system's text size setting. The Java app's font scaling on a Mac (a setting, off by default, that draws every diagram font at its height × 96/72) is left out of the native app. Both follow on D-12; what they mean on a Mac is in [text-layout.md](text-layout.md) §3 and §6. |
-| D-16 | 2026-12-22 | Asked which keys work on the diagram canvas, the owner chose the Mac keys over the Java app's: Tab steps through the objects, the arrow keys move the selected ones, and Control-Tab leaves the canvas, as in Keynote and Pages. The Java app's way of moving the selection with the arrow keys is not carried over. The table of keys is in CNV-23. (D-15, on the canvas technology, was taken in the FND-04 session and arrives with its branch.) |
+| D-15 | 2026-12-22 | Asked which of the three candidates of the FND-04 spike the canvas is built on, the owner: "Candidate A". So the canvas is one AppKit view that draws with Core Graphics and Core Text, inside a scroll view and hosted in SwiftUI; the selection and other feedback are layers on top of it, a name is edited in place with a native text field, and VoiceOver gets one element per object. A layer per object and SwiftUI's `Canvas` were measured and dropped; the numbers and the reasons are in [canvas-technology.md](canvas-technology.md). One point stays open with it and goes to RND-01 and CNV-01: zooming a view of 2,000 boxes at 25% is not under 16 ms per frame on its slowest frames. Replaces P6. |
+| D-16 | 2026-12-22 | Asked which keys work on the diagram canvas, the owner chose the Mac keys over the Java app's: Tab steps through the objects, the arrow keys move the selected ones, and Control-Tab leaves the canvas, as in Keynote and Pages. The Java app's way of moving the selection with the arrow keys is not carried over. The table of keys is in CNV-23. |
 
 ### Proposed defaults
 
@@ -268,7 +269,7 @@ These become decisions once the owner confirms them.
 | P3 | Saving an unchanged model gives the same bytes as the Java app. The model version stays 5.0.0. |
 | P4 | Decided: D-9. Small antialiasing differences between the two drawing systems are accepted. |
 | P5 | Decided: D-7. |
-| P6 | The canvas is an AppKit view with Core Graphics and Core Text, unless FND-04 says otherwise. |
+| P6 | Decided: D-15. |
 | P7 | No plug-in system and no Java plug-ins in the first release. |
 | P8 | English first; String Catalogs from the first spec. |
 | P9 | The reference is the released Java app 5.12.1, run through its command line. |
@@ -301,6 +302,7 @@ Questions 1, 2, 3, 4, 5 and 8 were answered on 2026-12-21 (D-3, D-4, D-7, D-5, D
 | [plug-ins-and-cli.md](plug-ins-and-cli.md) | Every feature plug-in, the command line, the HTML report, help | Verified; a few points marked inferred |
 | [tests-and-fixtures.md](tests-and-fixtures.md) | The Java tests, fixtures, gaps, the Java app as oracle | Counts exact; the portable/not-portable split is a judgement; nothing was run |
 | [text-layout.md](text-layout.md) | What D-12 means for fonts and text, and what it changes in the plan (FND-03, 2026-12-22) | Font strings checked against the corpus and the SWT library inside the released Java app; no text was measured or compared |
+| [canvas-technology.md](canvas-technology.md) | Three ways to build the diagram view, measured on 2,000 boxes and 3,000 lines, with a recommendation (FND-04, 2026-12-22) | Built and measured on this Mac while other work kept it busy; a pinch on a trackpad and VoiceOver itself were not tried |
 
 Nothing was built or run for this research. Before RND-02, RND-10 and RND-11 are written, read the GEF 3.29 fork's source for text wrapping and routing.
 
