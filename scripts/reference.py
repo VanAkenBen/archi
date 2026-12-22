@@ -19,8 +19,10 @@ from urllib.parse import quote
 XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
 VIEW_TYPES = ("ArchimateDiagramModel", "SketchModel", "CanvasModel")
 CSV_FILES = ("elements.csv", "relations.csv", "properties.csv")
-# The large model keeps the pictures of its first two views only, to keep the folder small.
+# To keep the folder small: the large model keeps the pictures and bounds of its first two
+# views only, and the 21 earlier versions of Archisurance keep bounds but no pictures.
 LARGE, LARGE_VIEWS = "large", 2
+EARLIER = re.compile(r"Archisurance-\d\d-")
 AREA = re.compile(r'<area shape="rect" coords="(-?\d+),(-?\d+),(-?\d+),(-?\d+)" '
                   r'href="\.\./(elements|views|objects)/(.*?)\.html"')
 KINDS = {"elements": "element", "views": "view", "objects": "object"}
@@ -158,7 +160,8 @@ def collect(corpus_model, raw, out, root):
     (out / "views").mkdir()
     for view in views[:LARGE_VIEWS] if name == LARGE else views:
         view_id = view.get("id")
-        shutil.copy(report / "images" / (view_id + ".png"), out / "views" / (view_id + ".png"))
+        if not EARLIER.match(name):
+            shutil.copy(report / "images" / (view_id + ".png"), out / "views" / (view_id + ".png"))
         rows = ",\n".join("  " + json.dumps(area) for area in areas(report / "views" / (view_id + ".html")))
         write_json(out / "views" / (view_id + ".json"), "[\n%s\n]\n" % rows if rows else "[]\n")
 
@@ -182,7 +185,7 @@ def problems_of(name, folder):
     pictures = {p.stem for p in (folder / "views").glob("*.png")}
     bounds = {p.stem for p in (folder / "views").glob("*.json")}
     expected = min(result["views"], LARGE_VIEWS) if name == LARGE else result["views"]
-    if len(pictures) != expected or pictures != bounds:
+    if len(bounds) != expected or pictures != (set() if EARLIER.match(name) else bounds):
         missing.append("views: %d expected, %d pictures, %d bounds" % (expected, len(pictures), len(bounds)))
     return missing
 
@@ -260,6 +263,8 @@ Per model:
 - `csv/` and `exchange.xml`: the CSV and Open Exchange exports.
 - `views/<view id>.png` and `.json`: the picture of a view and its image map from the HTML report. Each entry is what an area points to (an element, a view or another diagram object, by id) and its bounds in picture pixels.
 - `result.json`: whether the model loaded, the Java app's message if not, and the counts.
+
+To keep the folder small, `large` has the picture and the bounds of its first two views only, and the 21 earlier versions of Archisurance (`Archisurance-01-…` to `Archisurance-21-…`) have the bounds of every view but no picture.
 
 `exportErrors` in `result.json` is what the Java app reported while exporting. The exchange export checks its own file against the schema after writing it, and for some old models that check fails.
 
