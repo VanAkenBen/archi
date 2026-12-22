@@ -26,7 +26,7 @@ final class FrameMonitor: NSObject {
     }
 
     @objc private func frame(_ link: CADisplayLink) {
-        samples.append(meter.takeFrame() * 1_000)
+        samples.append(meter.takeFrame().awake * 1_000)
         let now = CACurrentMediaTime()
         guard now - periodStart >= 0.5 else { return }
         average = samples.reduce(0, +) / Double(samples.count)

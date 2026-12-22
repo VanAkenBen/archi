@@ -21,18 +21,21 @@ public enum CanvasBenchmark {
         window.isReleasedWhenClosed = false
         window.orderFrontRegardless()
         let baseline = Footprint.current()
+        let load = ProcessorLoad.now()
         let meter = FrameMeter()
 
         // First draw: from making the view until it has been on the display for three frames.
         let start = CACurrentMediaTime()
+        _ = meter.takeFrame()
         let driver = makeDriver(candidate, model: SpikeCanvasModel(scene: scene))
         window.contentView = driver.view
         window.displayIfNeeded()
         CATransaction.flush()
         var firstDraw = CACurrentMediaTime() - start
-        _ = meter.takeFrame()
+        var firstDrawProcessor = meter.takeFrame().processor
         let settling = await measure(3, on: driver.view, meter: meter) { _ in }
-        firstDraw += settling.samples.reduce(0, +)
+        firstDraw += settling.costs.reduce(0) { $0 + $1.awake }
+        firstDrawProcessor += settling.costs.reduce(0) { $0 + $1.processor }
         var memory = [Footprint.current() - baseline]
 
         // Scroll: across the diagram at 100%, 40 by 25 points a frame.
@@ -68,10 +71,11 @@ public enum CanvasBenchmark {
         window.close()
         return BenchmarkResult(
             candidate: candidate,
-            firstDraw: firstDraw * 1_000,
+            firstDraw: firstDraw * 1_000, firstDrawProcessor: firstDrawProcessor * 1_000,
             scroll: scroll.timing, zoom: zoom.timing, drag: drag.timing,
             memoryAfterFirstDraw: memory[0], memoryPeak: memory.max() ?? 0,
-            framesPerSecond: scroll.framesPerSecond
+            framesPerSecond: scroll.framesPerSecond,
+            processorIdle: ProcessorLoad.now().idleShare(since: load)
         )
     }
 
@@ -83,16 +87,16 @@ public enum CanvasBenchmark {
     }
 
     private struct Measurement {
-        var samples: [Double] = []
+        var costs: [FrameMeter.Cost] = []
         var lateFrames = 0
         var framesPerSecond = 0.0
 
         var timing: BenchmarkResult.Timing {
-            BenchmarkResult.Timing(samples: samples.map { $0 * 1_000 }, lateFrames: lateFrames)
+            BenchmarkResult.Timing(costs: costs, lateFrames: lateFrames)
         }
     }
 
-    /// Runs `step` once per display frame and records the main-thread time each step cost.
+    /// Runs `step` once per display frame and records what each step cost the main thread.
     private static func measure(
         _ frames: Int, on view: NSView, meter: FrameMeter, step: @escaping (Int) -> Void
     ) async -> Measurement {
@@ -101,9 +105,9 @@ public enum CanvasBenchmark {
         var lastTimestamp: CFTimeInterval?
         await FrameTicker().run(on: view) { link in
             // What the previous step cost, up to this frame.
-            let worked = meter.takeFrame()
+            let cost = meter.takeFrame()
             if frame > 0 {
-                measurement.samples.append(worked)
+                measurement.costs.append(cost)
                 if let lastTimestamp, link.timestamp - lastTimestamp > 1.5 * link.duration {
                     measurement.lateFrames += 1
                 }

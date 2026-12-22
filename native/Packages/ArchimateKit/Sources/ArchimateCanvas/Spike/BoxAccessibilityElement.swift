@@ -21,6 +21,12 @@ final class BoxAccessibilityElement: NSAccessibilityElement {
         }
     }
 
+    override func isAccessibilitySelected() -> Bool {
+        MainActor.assumeIsolated { [canvas, index] in
+            canvas?.model.selection.contains(index) ?? false
+        }
+    }
+
     override func accessibilityFrame() -> NSRect {
         MainActor.assumeIsolated { [canvas, index] in
             canvas?.screenFrame(ofBox: index) ?? .zero

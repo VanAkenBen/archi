@@ -62,6 +62,7 @@ struct SceneCanvas: View {
                     .frame(width: frame.width, height: frame.height)
                     .accessibilityElement()
                     .accessibilityLabel(box.name)
+                    .accessibilityAddTraits(selection.contains(box.id) ? .isSelected : [])
                     .position(x: frame.midX, y: frame.midY)
             }
         }
