@@ -1,0 +1,43 @@
+#!/bin/sh
+# Keeps our working files off GitHub (D-8, P11). Refuses
+#   - any push that is not to origin, the owner's fork;
+#   - any ref whose files, or whose commits not yet on origin, include the folders below.
+# Installed by scripts/install-hooks.sh. Git runs it as: pre-push <remote name> <remote url>,
+# with one line per ref on stdin: <local ref> <local sha> <remote ref> <remote sha>.
+set -u
+
+LOCAL_ONLY="docs scripts .claude CLAUDE.md"
+NAMES="docs/, scripts/, .claude/ and CLAUDE.md"
+
+refuse() {
+    echo "pre-push: push refused. $1" >&2
+    exit 1
+}
+
+remote="${1:-}"
+[ "$remote" = origin ] || refuse "Pushes go only to origin, the owner's fork; '$remote' is not origin."
+
+# The last line counts even without a newline at its end.
+while read -r local_ref local_sha _ || [ -n "${local_ref:-}" ]; do
+    case "$local_sha" in
+        "") refuse "Could not read what git is pushing." ;;
+        *[!0]*) ;;
+        *) continue ;; # all zeros: deleting a remote ref sends no files
+    esac
+
+    # $LOCAL_ONLY is split into separate paths on purpose.
+    # shellcheck disable=SC2086
+    held=$(git ls-tree --name-only "$local_sha" -- $LOCAL_ONLY) ||
+        refuse "Could not read the files of $local_ref."
+    # A clean tip can still carry them in its history. --full-history: a merge must not hide a side branch.
+    # shellcheck disable=SC2086
+    touched=$(git rev-list --full-history -n 1 "$local_sha" --not --remotes=origin -- $LOCAL_ONLY) ||
+        refuse "Could not read the commits of $local_ref."
+
+    if [ -n "$held" ] || [ -n "$touched" ]; then
+        echo "pre-push: $local_ref holds files that must stay on this Mac: $NAMES." >&2
+        refuse "Publish only a clean branch cut from upstream/master that holds native/ (see .claude/commands/sync.md)."
+    fi
+done
+
+exit 0
