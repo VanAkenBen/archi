@@ -14,6 +14,7 @@ import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
+from urllib.parse import quote
 
 XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
 VIEW_TYPES = ("ArchimateDiagramModel", "SketchModel", "CanvasModel")
@@ -104,7 +105,10 @@ def errors(log, root):
                 if more.startswith("\tat "):
                     break
                 message.append(more)
-            found.append("\n".join(message).strip().replace(str(root) + "/", ""))
+            found.append("\n".join(message).strip())
+    # The Java app names the model by its path, also written as a URL.
+    for path in (str(root) + "/", quote(str(root)) + "/"):
+        found = [message.replace(path, "") for message in found]
     return found
 
 
